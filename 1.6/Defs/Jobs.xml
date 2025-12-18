@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <JobDef>
+    <defName>Bri_TouchSacredTree</defName>
+    <driverClass>Briarkin.JobDriver_TouchSacredTree</driverClass>
+    <reportString>touching sacred tree.</reportString>
+  </JobDef>
+  
+  <JobDef>
+    <defName>Bri_TransformAtLocation</defName>
+    <driverClass>Briarkin.JobDriver_TransformAtLocation</driverClass>
+    <reportString>transforming.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

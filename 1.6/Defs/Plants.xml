@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef Name="BriarkinPlantBase" Abstract="True" ParentName="PlantBaseNonEdible">
+    <thingClass>Briarkin.Plant_BriarkinBase</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <plant>
+      <sowTags>
+        <li>BriarkinPlant</li>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="BriarkinPlantBase">
+    <defName>Bri_Plant_WaterBulb</defName>
+    <label>water bulb</label>
+    <description>A bulbous plant that collects water from the soil and rain. It forms a membrane that keeps the water in and bulges outward. It needs 3 others of the same, at which point they will join their growth to become a larger plant. Legends say that water bulbs will flee from farmhands that cannot take care of them, growing legs and running into the night. This genetically engineered plant can only be sown by xenohumans with the "Green thumb" gene.</description>
+    <thingClass>Briarkin.Plant_WaterBulb</thingClass>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>4</Beauty>
+    </statBases>
+    <graphicData>
+      <!--<texPath>Briarkin/Plant/WaterBulb</texPath>-->
+      <texPath>UI/Misc/BadTexture</texPath>
+    </graphicData>
+    <plant>
+      <growDays>6</growDays>
+      <visualSizeRange>0.3~1.0</visualSizeRange>
+    </plant>
+    <comps>
+      <li Class="Briarkin.CompProperties_PlantTransformer">
+        <resultThingDef>Bri_WaterBed</resultThingDef>
+        <checkCondition>Square</checkCondition>
+        <minNeighbors>3</minNeighbors>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BriarkinPlantBase">
+    <defName>Bri_Plant_Amrita</defName>
+    <label>amrita plant</label>
+    <description>A green plant with long leaves, designed to catch rainwater. The original plant is a mostly unremarkable flora from earth, this version seems to have been altered by archites. Its entire system is filled with regenerative nanomachines, which it seems to create using some unknown source of power. This makes the plant effectively invincible, as any part of it regenerates almost instantly when destroyed. However, it takes much longer to grow than its natural counterpart. Once a fully grown leaf is harvested, the rest of the plant instantly withers. This genetically engineered plant can only be sown by xenohumans with the "Green thumb" gene.</description>
+    <thingClass>Briarkin.Plant_Amrita</thingClass>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Beauty>5</Beauty>
+    </statBases>
+    <graphicData>
+      <!--<texPath>Briarkin/Plant/Amrita</texPath>-->
+      <texPath>UI/Misc/BadTexture</texPath>
+    </graphicData>
+    <plant>
+      <growDays>40</growDays>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>Bri_Amrita</harvestedThingDef>
+      <harvestYield>1</harvestYield>
+      <visualSizeRange>0.3~1.0</visualSizeRange>
+      <neverBlightable>true</neverBlightable>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="BriarkinPlantBase">
+    <defName>Bri_Plant_CoilingVine</defName>
+    <label>coiling vine</label>
+    <description>A thick and rapidly growing vine. Genetically engineered to pump all the nutrients it draws from the ground into its growth, it coils around itself until it is strong enough. This genetically engineered plant can only be sown by xenohumans with the "Green thumb" gene.</description>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <!--<texPath>Briarkin/Plant/CoilingVine</texPath>-->
+      <texPath>UI/Misc/BadTexture</texPath>
+    </graphicData>
+    <plant>
+      <growDays>6</growDays>
+      <visualSizeRange>0.3~1.0</visualSizeRange>
+    </plant>
+    <comps>
+      <li Class="Briarkin.CompProperties_PlantTransformer">
+        <resultThingDef>Bri_VineWall</resultThingDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BriarkinPlantBase">
+    <defName>Bri_Plant_Weaver</defName>
+    <label>weaver plant</label>
+    <description>A stringy plant that produces long fibers and even longer leaves that resemble appendages. It requires 2 others of the same, at which point they will join their growth to become a larger plant. This genetically engineered plant can only be sown by xenohumans with the "Green thumb" gene.</description>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>4</Beauty>
+    </statBases>
+    <graphicData>
+      <!--<texPath>Briarkin/Plant/Weaver</texPath>-->
+      <texPath>UI/Misc/BadTexture</texPath>
+    </graphicData>
+    <plant>
+      <growDays>6</growDays>
+      <visualSizeRange>0.3~1.0</visualSizeRange>
+    </plant>
+    <comps>
+      <li Class="Briarkin.CompProperties_PlantTransformer">
+        <resultThingDef>Bri_WeaversTable</resultThingDef>
+        <checkCondition>Line</checkCondition>
+        <minNeighbors>2</minNeighbors>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BriarkinPlantBase">
+    <defName>Bri_Plant_VenusMaw</defName>
+    <label>venus maw plant</label>
+    <description>The seedling of a Venus Maw plant. Its teeth are already showing, and its many mouths are beginning to open. It lures and eats insects to aid its growth. This genetically engineered plant can only be sown by xenohumans with the "Green thumb" gene.</description>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>2</Beauty>
+    </statBases>
+    <graphicData>
+      <!--<texPath>Briarkin/Plant/VenusMaw</texPath>-->
+      <texPath>UI/Misc/BadTexture</texPath>
+    </graphicData>
+    <plant>
+      <growDays>12</growDays>
+      <visualSizeRange>0.3~1.0</visualSizeRange>
+      <blockAdjacentSow>true</blockAdjacentSow>
+    </plant>
+    <comps>
+      <li Class="Briarkin.CompProperties_PlantTransformer">
+        <resultThingDef>Bri_VenusMaw</resultThingDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BriarkinPlantBase">
+    <defName>Bri_Plant_CurlingFern</defName>
+    <label>curling fern plant</label>
+    <description>A budding Fern Curl. Its size is diminutive, and its shape does not yet betray its future function. The curls push together tightly, forming the shape of a little heart. This genetically engineered plant can only be sown by xenohumans with the "Green thumb" gene.</description>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>4</Beauty>
+    </statBases>
+    <graphicData>
+      <!--<texPath>Briarkin/Plant/CurlingFern</texPath>-->
+      <texPath>UI/Misc/BadTexture</texPath>
+    </graphicData>
+    <plant>
+      <growDays>6</growDays>
+      <visualSizeRange>0.3~1.0</visualSizeRange>
+    </plant>
+    <comps>
+      <li Class="Briarkin.CompProperties_PlantTransformer">
+        <resultThingDef>Bri_FernCurl</resultThingDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BriarkinPlantBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Bri_GauranlenPod</defName>
+    <label>Gauranlen pod</label>
+    <description>A pod containing a Gauranlen seed, rapidly grown via archites. It will transform into a tree in 3 days.</description>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+    </statBases>
+    <descriptionHyperlinks>
+      <ThingDef>Plant_TreeGauranlen</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <!--<texPath>Things/Plant/GauranlenPod</texPath>-->
+      <texPath>UI/Misc/BadTexture</texPath>
+    </graphicData>
+    <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+    <plant>
+      <growDays>3</growDays>
+      <visualSizeRange>0.6~1.1</visualSizeRange>
+      <allowAutoCut>false</allowAutoCut>
+      <dieFromToxicFallout>False</dieFromToxicFallout>
+      <warnIfMarkedForCut>true</warnIfMarkedForCut>
+    </plant>
+    <comps>
+      <li Class="Briarkin.CompProperties_GauranlenPod">
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TreeBase">
+    <defName>Bri_SacredTree</defName>
+    <label>sacred tree</label>
+    <description>A strange spiky tree that radiates vanity and opulence. Its invisible gaze full of contempt washes over those who approach. The tree beckons with its unnatural beauty, promising power but demanding a deep alteration in return.</description>
+    <thingClass>Briarkin.Plant_SacredTree</thingClass>
+    <graphicData>
+      <!--<texPath>Briarkin/Plant/SacredTree</texPath>-->
+      <texPath>UI/Misc/BadTexture</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shadowData>
+        <volume>(0.2, 0.35, 0.13)</volume>
+        <offset>(0,0,-0.25)</offset>
+      </shadowData>
+    </graphicData>
+    <drawGUIOverlay>True</drawGUIOverlay>
+    <minifiedDef IsNull="True" />
+    <statBases>
+      <Beauty>5</Beauty>
+      <BeautyOutdoors>5</BeautyOutdoors>
+      <Flammability>0.8</Flammability>
+      <MaxHitPoints>400</MaxHitPoints>
+    </statBases>
+    <ingestible />
+    <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+    <canScatterOver>false</canScatterOver>
+    <plant>
+      <growDays>25</growDays>
+      <visualSizeRange>1.8~2.5</visualSizeRange>
+      <sowMinSkill>0</sowMinSkill>
+      <sowTags Inherit="False" />
+      <dieIfNoSunlight>False</dieIfNoSunlight>
+      <dieFromToxicFallout>False</dieFromToxicFallout>
+      <lifespanDaysPerGrowDays>0</lifespanDaysPerGrowDays>
+      <fertilityMin>0.08</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
+      <sowResearchPrerequisites Inherit="False" />
+      <treeCategory>Super</treeCategory>
+      <allowAutoCut>false</allowAutoCut>
+      <warnIfMarkedForCut>true</warnIfMarkedForCut>
+      <choppedThingDef>ChoppedStump</choppedThingDef>
+      <smashedThingDef>SmashedStump</smashedThingDef>
+    </plant>
+  </ThingDef>
+</Defs>

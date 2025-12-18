@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef Name="Bri_MedicineBase" ParentName="ResourceBase" Abstract="True">
+    <thingCategories>
+      <li>Medicine</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>20</MarketValue>
+      <Mass>0.03</Mass>
+    </statBases>
+    <stackLimit>25</stackLimit>
+    <ingestible>
+      <preferability>NeverForNutrition</preferability>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>100</baseIngestTicks>
+      <nonDrugIngestibleWithoutFoodNeed>True</nonDrugIngestibleWithoutFoodNeed>
+      <ingestSound>Ingest_Pill</ingestSound>
+      <ingestHoldOffsetStanding>
+        <northDefault>
+          <offset>(0.18,0,0)</offset>
+        </northDefault>
+      </ingestHoldOffsetStanding>
+      <ingestCommandString>Consume {0}</ingestCommandString>
+      <ingestReportString>Consuming {0}.</ingestReportString>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="Bri_MedicineBase">
+    <defName>Bri_Amrita</defName>
+    <label>amrita</label>
+    <description>A long concave leaf, evolved to catch droplets of rain. This unnatural version of the plant is filled with archites that help it keep perfect shape. Taking a bite of these leaves will transfer its regenerative property, rapidly closing wounds and healing scars.</description>
+    <graphicData>
+      <texPath>Briarkin/Item/Resource/Amrita</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <DeteriorationRate>2.0</DeteriorationRate>
+    </statBases>
+    <ingestible>
+      <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
+      <outcomeDoers>
+        <li Class="Briarkin.IngestionOutcomeDoer_Amrita" />
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+
+  <ThingDef ParentName="Bri_MedicineBase">
+    <defName>Bri_SeedOfYouth</defName>
+    <label>seed of youth</label>
+    <description>A seed roughly the size of a closed fist. Despite its size, Photogenic humans can swallow the seed easily. This causes some strange mechanism in their body to rejuvenate them, healing most age related problems and bringing them back to the peak of their life.</description>
+    <graphicData>
+      <texPath>Briarkin/Item/Drug/SeedOfYouth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <DeteriorationRate>6</DeteriorationRate>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="Briarkin.IngestionOutcomeDoer_SeedOfYouth" />
+      </outcomeDoers>
+    </ingestible>
+    <tickerType>Rare</tickerType>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>150</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

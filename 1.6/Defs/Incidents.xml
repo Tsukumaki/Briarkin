@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <IncidentDef>
+    <defName>Bri_SacredTree</defName>
+    <label>sacred tree</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Briarkin.IncidentWorker_SacredTree</workerClass>
+    <baseChance>0.1</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <letterLabel>Sacred tree</letterLabel>
+    <letterText>A strange spiky tree has appeared nearby, and a group of even stranger hooded figures have come alongside it. They chant worship and prayers at the tree. All know rumors of such processions, a great briar tree that grants wishes, that gives ultimate power. Not the power over nature, but the power of nature itself, human nature. Amidst all the myths you know one thing for sure; the tree radiates vanity and opulence, its invisible gaze full of contempt washes over your colony. You feel meek, inferior under its unnatural beauty.
+
+The tree beckons you. Beckons someone from your colony to join it in its beauty. The promise is alluring, but it makes its deal very clear. Whoever touches it will be deeply, deeply altered.</letterText>
+    <letterDef>PositiveEvent</letterDef>
+    <requireColonistsPresent>True</requireColonistsPresent>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>Bri_Assassins</defName>
+    <label>assassins</label>
+    <category>ThreatSmall</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Briarkin.IncidentWorker_Assassins</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>10</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <letterLabel>Assassins!</letterLabel>
+    <letterText>One of your colonists has noticed a group of assassins! Their movements quick and precise, they want to swiftly eliminate the briarkins of your colony that they consider a danger for the rest of the world.</letterText>
+    <letterDef>ThreatBig</letterDef>
+  </IncidentDef>
+
+</Defs>

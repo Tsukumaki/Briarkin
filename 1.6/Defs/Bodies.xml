@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <BodyPartDef>
+    <defName>Bri_TwinidCore</defName>
+    <label>core</label>
+    <hitPoints>5</hitPoints>
+    <bleedRate>0</bleedRate>
+    <tags>
+      <li>ConsciousnessSource</li>
+      <li>SightSource</li>
+      <li>HearingSource</li>
+      <li>EatingSource</li>
+    </tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>Bri_TwinidTendril</defName>
+    <label>tendril</label>
+    <hitPoints>3</hitPoints>
+    <frostbiteVulnerability>0.1</frostbiteVulnerability>
+    <tags>
+      <li>MovingLimbCore</li>
+      <li>ManipulationLimbCore</li>
+    </tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>Bri_TwinidWaterBubble</defName>
+    <label>water bubble</label>
+    <hitPoints>2</hitPoints>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>Bri_BeastCore</defName>
+    <label>core</label>
+    <hitPoints>60</hitPoints>
+    <bleedRate>0</bleedRate>
+    <tags>
+      <li>ConsciousnessSource</li>
+      <li>SightSource</li>
+      <li>HearingSource</li>
+      <li>EatingSource</li>
+    </tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>Bri_BeastTendril</defName>
+    <label>tendril</label>
+    <hitPoints>35</hitPoints>
+    <frostbiteVulnerability>0.1</frostbiteVulnerability>
+    <tags>
+      <li>MovingLimbCore</li>
+      <li>ManipulationLimbCore</li>
+    </tags>
+  </BodyPartDef>
+  <BodyPartDef>
+    <defName>Bri_BeastWaterBubble</defName>
+    <label>water bubble</label>
+    <hitPoints>5</hitPoints>
+  </BodyPartDef>
+
+  <BodyPartGroupDef>
+    <defName>Bri_Tendrils</defName>
+    <label>tendrils</label>
+  </BodyPartGroupDef>
+
+  <BodyDef>
+    <defName>Bri_Twinid</defName>
+    <label>twinid</label>
+    <corePart>
+      <def>Bri_TwinidCore</def>
+      <height>Middle</height>
+      <depth>Inside</depth>
+      <coverage>0.5</coverage>
+      <groups>
+        <li>Torso</li>
+      </groups>
+      <parts>
+        <li>
+          <def>Bri_TwinidWaterBubble</def>
+          <coverage>0.1</coverage>
+          <height>Top</height>
+        </li>
+        <li>
+          <def>Bri_TwinidTendril</def>
+          <customLabel>tendril 1</customLabel>
+          <coverage>0.2</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_TwinidTendril</def>
+          <customLabel>tendril 2</customLabel>
+          <coverage>0.2</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_TwinidTendril</def>
+          <customLabel>tendril 3</customLabel>
+          <coverage>0.2</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_TwinidTendril</def>
+          <customLabel>tendril 4</customLabel>
+          <coverage>0.2</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+  <BodyDef>
+    <defName>Bri_BriarBeastBody</defName>
+    <label>briar beast</label>
+    <corePart>
+      <def>Bri_BeastCore</def>
+      <coverage>0.1</coverage>
+      <height>Middle</height>
+      <depth>Inside</depth>
+      <parts>
+        <li>
+          <def>Bri_BeastWaterBubble</def>
+          <coverage>0.45</coverage>
+          <height>Top</height>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 1</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 2</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 3</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 4</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 5</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 6</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 7</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 8</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 9</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 10</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 11</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+        <li>
+          <def>Bri_BeastTendril</def>
+          <customLabel>tendril 12</customLabel>
+          <coverage>0.0375</coverage>
+          <groups>
+            <li>Bri_Tendrils</li>
+          </groups>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+</Defs>

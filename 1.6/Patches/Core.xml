@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+    <value>
+      <li Class="Briarkin.StatPart_EntwinedSpeed" />
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/StatDef[defName="WorkTableWorkSpeedFactor"]/parts</xpath>
+    <value>
+      <li Class="Briarkin.StatPart_WeaversTableRainBonus" />
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/StatDef[defName="PsychicSensitivity"]/parts</xpath>
+    <value>
+      <li Class="Briarkin.StatPart_ParasiticBondBonus">
+        <offsetPerBond>0.02</offsetPerBond>
+      </li>
+
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="PsychicBonding" or defName="PsychicallyDeaf"]</xpath>
+    <value>
+      <exclusionTags>
+        <li>Bri_ParasiticBondingConflict</li>
+      </exclusionTags>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="Bri_ParasiticBond"]/exclusionTags</xpath>
+    <value>
+      <li>Bri_ParasiticBondingConflict</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Empire_Caravan_TributeCollector"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_BuySingleDef">
+        <thingDef>Bri_Twinid</thingDef>
+      </li>
+    </value>
+  </Operation>
+</Patch>

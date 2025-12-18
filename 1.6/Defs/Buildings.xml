@@ -1,0 +1,264 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="Wall">
+    <defName>Bri_VineWall</defName>
+    <label>vine wall</label>
+    <description>Large and thick vines that have grown enough to become a literal wall. Even with an axe, it would take a significant amount of time to be cut down, only fire could take down this wall.</description>
+    <graphicData>
+      <texPath>Briarkin/Building/VineWall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <building>
+      <paintable>false</paintable>
+      <neverBuildable>true</neverBuildable>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <stuffCategories Inherit="False" />
+    <costStuffCount>0</costStuffCount>
+    <useStuffTerrainAffordance>false</useStuffTerrainAffordance>
+    <uiIconPath>Briarkin/Building/VineWall_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>1.5</Flammability>
+      <Beauty>15</Beauty>
+      <MarketValue>100</MarketValue>
+    </statBases>
+    <designationCategory Inherit="False" />
+  </ThingDef>
+
+  <ThingDef ParentName="BedBase">
+    <defName>Bri_WaterBed</defName>
+    <label>water bed</label>
+    <description>An extremely ornate bed. Despite its opulent and grand appearance, it is entirely organic, and alive. Its frame of leaves is surprisingly sturdy, and its membrane serves as a soft mattress. Engineered perfectly for human comfort, it is highly valued by all.</description>
+    <graphicData>
+      <texPath>Briarkin/Building/Furniture/WaterBed</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(2.05,2.05)</drawSize>
+      <damageData>
+        <rect>(0,0.05,2,1.95)</rect>
+      </damageData>
+    </graphicData>
+    <size>(2,2)</size>
+    <stuffCategories Inherit="False" />
+    <costStuffCount>0</costStuffCount>
+    <useStuffTerrainAffordance>false</useStuffTerrainAffordance>
+    <designationCategory Inherit="False" />
+    <minifiedDef Inherit="False" />
+    <thingCategories Inherit="False" />
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>25</Beauty>
+      <BedRestEffectiveness>1.5</BedRestEffectiveness>
+      <MarketValue>5000</MarketValue>
+    </statBases>
+    <building>
+      <bed_humanlike>true</bed_humanlike>
+      <bed_healPerDay>4</bed_healPerDay>
+      <paintable>false</paintable>
+      <neverBuildable>true</neverBuildable>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <comps>
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>EndTable</li>
+          <li>Dresser</li>
+        </linkableFacilities>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>Bri_WeaversTable</defName>
+    <label>weaver's table</label>
+    <description>A long table made from wood and leaves. Several long plantoid appendages extend from underneath the table, and will assist those who work using it. Its strange layout and unnatural ability allows it to create most things. The weaving table becomes much more active in rain.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Briarkin/Building/Furniture/WeaversTable</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,1)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <size>(3,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>42</pathCost>
+    <stuffCategories Inherit="False" />
+    <costStuffCount>0</costStuffCount>
+    <useStuffTerrainAffordance>false</useStuffTerrainAffordance>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>20</Beauty>
+      <WorkTableWorkSpeedFactor>0.5</WorkTableWorkSpeedFactor>
+      <MarketValue>1050</MarketValue>
+    </statBases>
+    <useHitPoints>True</useHitPoints>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <paintable>false</paintable>
+      <neverBuildable>true</neverBuildable>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+      <workTableRoomRole>Workshop</workTableRoomRole>
+      <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <surfaceType>Item</surfaceType>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <hasInteractionCell>true</hasInteractionCell>
+    <canOverlapZones>false</canOverlapZones>
+    <interactionCellIcon>DiningChair</interactionCellIcon>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <comps>
+      <li Class="CompProperties_ReportWorkSpeed">
+        <workSpeedStat>WorkTableWorkSpeedFactor</workSpeedStat>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ReportWorkSpeedPenalties</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>Bri_VenusMaw</defName>
+    <label>venus maw</label>
+    <description>A group of plants clustered together, their large maws gaping open as they await their prey. Despite appearing obvious, some strange psychic influence renders them invisible to the one who did not sow them. When they feel someone they do not know, they snap shut. While weaker than most conventional traps, the teeth of the Venus Maw are curved and jagged, which causes immense bleeding when they are removed.</description>
+    <thingClass>Briarkin.Building_TrapVenusMaw</thingClass>
+    <graphicData>
+      <texPath>Briarkin/Building/Security/VenusMaw</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <damageData>
+        <rect>(0,0,1,1)</rect>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>-10</Beauty>
+      <TrapMeleeDamage>40</TrapMeleeDamage>
+      <TrapSpringChance>1.0</TrapSpringChance>
+    </statBases>
+    <building>
+      <isTrap>true</isTrap>
+      <trapDestroyOnSpring>true</trapDestroyOnSpring>
+      <trapDamageCategory>Sharp</trapDamageCategory>
+      <expandHomeArea>false</expandHomeArea>
+      <ai_chillDestination>false</ai_chillDestination>
+      <paintable>false</paintable>
+      <neverBuildable>true</neverBuildable>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="DoorBase">
+    <defName>Bri_FernCurl</defName>
+    <label>fern curl</label>
+    <description>A few groups of large ferns. Despite their appearance, they are extremely sturdy. They clump together and form a wall, resembling a heart. They psychically know when to part to give passage, and when to close to those their master deem unwelcome.</description>
+    <graphicData>
+      <texPath>Briarkin/Building/Door/FernCurl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Briarkin/Building/Door/FernCurl_MenuIcon</uiIconPath>
+    <stuffCategories Inherit="False" />
+    <costStuffCount>0</costStuffCount>
+    <useStuffTerrainAffordance>false</useStuffTerrainAffordance>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>20</Beauty>
+      <MarketValue>2500</MarketValue>
+      <DoorOpenSpeed>4.0</DoorOpenSpeed>
+    </statBases>
+    <building>
+      <paintable>false</paintable>
+      <neverBuildable>true</neverBuildable>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>Bri_BriarBulb</defName>
+    <label>briar bulb</label>
+    <description>A strange bulb that will birth a new Briarkin after 5 days.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Briarkin/Building/Natural/BriarBulb</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <building>
+      <paintable>false</paintable>
+      <neverBuildable>true</neverBuildable>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="Briarkin.CompProperties_BriarBulb">
+        <ticksToBirth>300000</ticksToBirth>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>Bri_RainCaller</defName>
+    <label>rain caller</label>
+    <description>A 2x2 bulb that, when destroyed, triggers torrential rain.</description>
+    <thingClass>Briarkin.Building_RainCaller</thingClass>
+    <graphicData>
+      <texPath>Briarkin/Building/Natural/RainCaller</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <building>
+      <paintable>false</paintable>
+      <neverBuildable>true</neverBuildable>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <size>(2,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+    </statBases>
+  </ThingDef>
+</Defs>

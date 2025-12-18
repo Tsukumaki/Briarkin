@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <PawnRelationDef>
+    <defName>Bri_ParasiticBond</defName>
+    <label>parasitic bond</label>
+    <importance>200</importance>
+    <implied>false</implied>
+    <reflexive>true</reflexive>
+  </PawnRelationDef>
+</Defs>

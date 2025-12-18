@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <HediffDef Name="Bri_HediffBase" Abstract="True">
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.9, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+  </HediffDef>
+  <HediffDef Name="Bri_HediffBadBase" ParentName="Bri_HediffBase" Abstract="True">
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.9, 0.2, 0.2)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="Bri_HediffBadBase">
+    <defName>Bri_ExcessiveBleeding</defName>
+    <label>excessive bleeding</label>
+    <description>This person is bursting at the seams with parasitic briars that prevent coagulation. If the bleeding is not stopped, their body will burst open and release a flurry of thorns.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>12500</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <totalBleedFactor>3.0</totalBleedFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="Bri_HediffBase">
+    <defName>Bri_ParasiticBond</defName>
+    <label>parasitic bond</label>
+    <description>This person is psychically bonded to a parasite. They are compelled to protect them.</description>
+    <hediffClass>Briarkin.Hediff_ParasiticBondHost</hediffClass>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef ParentName="Bri_HediffBase">
+    <defName>Bri_ParasiticPower</defName>
+    <label>parasitic power</label>
+    <description>This person draws power from their parasitic bonds.</description>
+    <hediffClass>Briarkin.Hediff_ParasiticPower</hediffClass>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef ParentName="Bri_HediffBase">
+    <defName>Bri_ParasiticEvolution</defName>
+    <label>parasitic evolution</label>
+    <description>This creature has been in contact with another that shares some of their psychic traits, which has caused it to begin some strange transformation into a form that better reflects its will.</description>
+    <hediffClass>Briarkin.Hediff_ParasiticEvolution</hediffClass>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>0.01</severityPerDay>
+      </li>
+    </comps>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.01</initialSeverity>
+  </HediffDef>
+
+  <HediffDef ParentName="Bri_HediffBase">
+    <defName>Bri_Drenched</defName>
+    <label>drenched</label>
+    <description>This creature is drenched in water, preventing them completely from catching fire.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>10000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <Flammability>0</Flammability>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="Bri_HediffBadBase">
+    <defName>Bri_Entwined</defName>
+    <label>entwined</label>
+    <description>This person is held in place by rapidly growing briars.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="Bri_HediffBase">
+    <defName>Bri_PheromoneAddiction</defName>
+    <label>pheromone addiction</label>
+    <description>This person has inhaled the pheromones of a photogenic individual and is now deeply addicted to them.</description>
+    <hediffClass>Briarkin.Hediff_PheromoneAddiction</hediffClass>
+    <defaultLabelColor>(1.0, 0.5, 0.8)</defaultLabelColor>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.01</initialSeverity>
+    <stages>
+      <li>
+        <label>stage 1</label>
+        <minSeverity>0.01</minSeverity>
+      </li>
+      <li>
+        <label>stage 2</label>
+        <minSeverity>0.4</minSeverity>
+      </li>
+      <li>
+        <label>stage 3</label>
+        <minSeverity>0.8</minSeverity>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

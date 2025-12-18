@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <AbilityDef Name="Bri_PhotogenicAbilityBase" Abstract="True">
+    <showPsycastEffects>False</showPsycastEffects>
+    <showWhenDrafted>true</showWhenDrafted>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <modExtensions>
+      <li Class="Briarkin.AbilityExtension">
+        <isPhotogenicAbility>true</isPhotogenicAbility>
+      </li>
+    </modExtensions>
+  </AbilityDef>
+
+  <AbilityDef ParentName="Bri_PhotogenicAbilityBase">
+    <defName>Bri_Shatterspleen</defName>
+    <label>shatterspleen</label>
+    <description>This person generates very thin thorns right beneath their skin. They can be expelled at any time to deal large amounts of damage to anyone nearby and cause them to bleed profusely. The user does not survive this process, shedding their skin and flesh entirely and leaving only a skeleton behind.</description>
+    <iconPath>Briarkin/Abilities/Shatterspleen</iconPath>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>10</range>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Briarkin.CompProperties_AbilityShatterspleen">
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="Bri_PhotogenicAbilityBase">
+    <defName>Bri_Entwine</defName>
+    <label>entwine</label>
+    <description>This person can force plant life to animate for a short moment, grasping something to prevent it from moving. If this person has a special bond with another, they can integrate flora itself inside the other's body to control them.</description>
+    <iconPath>Briarkin/Abilities/Entwine</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>12</range>
+      <warmupTime>4</warmupTime>
+      <targetParams>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Briarkin.CompProperties_AbilityEntwine">
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="Bri_PhotogenicAbilityBase">
+    <defName>Bri_ReleasePheromones</defName>
+    <label>release pheromones</label>
+    <description>This person is capable of releasing a cloud of pink sweet-smelling pheromones. Anyone who breathes in the gas will become hopelessly addicted to its producer.</description>
+    <iconPath>Briarkin/Abilities/ReleasePheromones</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>3.9</range>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Briarkin.CompProperties_AbilityReleasePheromones">
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="Bri_PhotogenicAbilityBase">
+    <defName>Bri_Transform</defName>
+    <label>transform</label>
+    <description>This person is capable, through archites coursing through their skin, to completely dismantle their own bodies in order to grow extremely unnatural plants. They do not survive this process.</description>
+    <iconPath>Briarkin/Abilities/Transform</iconPath>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Briarkin.Verb_CastAbility_Transform</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetable>false</targetable>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+</Defs>

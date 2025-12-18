@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThinkTreeDef>
+    <defName>Bri_TwinidAggression</defName>
+    <insertTag>Animal_PreMain</insertTag>
+    <insertPriority>100</insertPriority>
+    <thinkRoot Class="ThinkNode_ConditionalPawnKind">
+      <pawnKind>Bri_Twinid</pawnKind>
+      <subNodes>
+        <li Class="Briarkin.JobGiver_TwinidKillTwinid" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+</Defs>

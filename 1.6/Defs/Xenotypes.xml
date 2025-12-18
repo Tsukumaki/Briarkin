@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <XenotypeDef>
+    <defName>Bri_Briarkin</defName>
+    <label>briarkin</label>
+    <description>An extremely rare xenotype of archite-infused humans who possess an unnatural influence over flora and fauna. Briarkin are known for their otherworldly beauty and their ability to manipulate plant life. They are sterile, vain, and require constant attention. Their power comes at a great cost - they are highly flammable and fear fire above all else.</description>
+    <descriptionShort>An archite-enhanced xenotype with plant manipulation abilities and unnatural beauty.</descriptionShort>
+    <iconPath>Briarkin/Icons/Xenotypes/Briarkin</iconPath>
+    <inheritable>true</inheritable>
+    <genes>
+      <li>DiseaseFree</li>
+      <li>PerfectImmunity</li>
+      <li>Bri_UnnaturalBeauty</li>
+      <li>Bri_Photogenic</li>
+      <li>Bri_GreenThumb</li>
+      <li>Bri_PheromoneSecretion</li>
+      <li>Bri_BriarsGrip</li>
+      <li>FireWeakness</li>
+      <li>FireTerror</li>
+      <li>Bri_Hydrophilic</li>
+      <li>Libido_High</li>
+      <li>Sterile</li>
+      <li>Bri_Female</li>
+      <li>Body_Standard</li>
+      <li>Bri_BriarHair</li>
+      <li>Bri_BriarSkin</li>
+      <li>Bri_Unmotivated</li>
+      <li>Bri_Needy</li>
+      <li>Bri_ParasiticBond</li>
+      <li>AptitudeStrong_Animals</li>
+      <li>AptitudeStrong_Social</li>
+      <li>AptitudeStrong_Intellectual</li>
+    </genes>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>Bri_EntwinedThrall</defName>
+    <label>entwined thrall</label>
+    <description>A being completely remade by archite-infused flora. They have lost their sense of self and exist only as a husk, capable of seeding unnatural plants or ending their own life in a burst of thorns. An Entwined keeps the skills they had previously, but they can no longer learn or forget - they are nothing but a memory.</description>
+    <descriptionShort>A hollowed-out shell of a person, animated by archite plants.</descriptionShort>
+    <iconPath>Briarkin/Icons/Xenotypes/EntwinedThrall</iconPath>
+    <inheritable>false</inheritable>
+    <genes>
+      <li>Bri_Photogenic</li>
+      <li>Bri_Entwined</li>
+      <li>Bri_GreenThumb</li>
+      <li>FireWeakness</li>
+      <li>Sterile</li>
+      <li>Bri_Shatterspleen</li>
+      <li>Bri_Seedling</li>
+    </genes>
+  </XenotypeDef>
+
+</Defs>

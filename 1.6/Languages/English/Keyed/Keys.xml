@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Bri_EntwineTransform>{0} has been entwined by {1}!</Bri_EntwineTransform>
+  <Bri_ReleasePheromonesActivated>{0} releases pheromones.</Bri_ReleasePheromonesActivated>
+  <Bri_TransformBriarBulb>Transform into Briar Bulb</Bri_TransformBriarBulb>
+  <Bri_TransformSeedOfYouth>Transform into Seed of Youth</Bri_TransformSeedOfYouth>
+  <Bri_TransformRainCaller>Transform into Rain Caller</Bri_TransformRainCaller>
+  <Bri_TransformGauranlenPod>Transform into Gauranlen Pod</Bri_TransformGauranlenPod>
+  <Bri_TransformPoluxSeed>Transform into Polux Seed</Bri_TransformPoluxSeed>
+  <Bri_TransformArcheanSeed>Transform into Archean Seed</Bri_TransformArcheanSeed>
+  <Bri_AssignSelectedToGroup>Assign selected thralls to Group {0}</Bri_AssignSelectedToGroup>
+  <Bri_RainCallerTriggered>Rain Caller destroyed, rain begins.</Bri_RainCallerTriggered>
+  <Bri_RainCallerTriggeredTorrential>Rain Caller destroyed, torrential rain begins!</Bri_RainCallerTriggeredTorrential>
+  <Bri_TouchSacredTree>Touch Sacred Tree</Bri_TouchSacredTree>
+  <Bri_BriarBirth>{0} has emerged from the bulb.</Bri_BriarBirth>
+  <Bri_WaterBulbTwinid>A Water Bulb has become a Twinid.</Bri_WaterBulbTwinid>
+  <Bri_TorrentialRainBonus>Multiplier for torrential rain</Bri_TorrentialRainBonus>
+  <Bri_RainBonus>Multiplier for rain</Bri_RainBonus>
+  <Bri_AssassinsApproachLabel>Assassins Approaching!</Bri_AssassinsApproachLabel>
+  <Bri_AssassinsApproachText>The assassins have been spotted near your colony. They are moving to eliminate the Briarkin.</Bri_AssassinsApproachText>
+  <Bri_ParasiticBonds>Parasitic Bonds</Bri_ParasiticBonds>
+  <Bri_PheromoneAddictionPenalty>Pheromone withdrawal:\n-6 level to all skills, -12 to social.</Bri_PheromoneAddictionPenalty>
+  <Bri_ThrallJoinedColony>{0} has been enthralled by {1} and joined.</Bri_ThrallJoinedColony>
+  <Bri_ShatterspleenDeath>{0} exploded in a burst of thorns!</Bri_ShatterspleenDeath>
+  <Bri_SeedOfYouthUsed>{0} used the Seed of Youth.</Bri_SeedOfYouthUsed>
+  <Bri_SeedOfYouthFailed>{0} failed to use the Seed of Youth (Not Photogenic).</Bri_SeedOfYouthFailed>
+  <Bri_RequiresGreenThumb>{0} requires Green Thumb gene.</Bri_RequiresGreenThumb>
+  <Bri_BondsCount>Bond count: {0}</Bri_BondsCount>
+  <Bri_ShatterspleenActivated>{0} has expelled their thorns!</Bri_ShatterspleenActivated>
+  <Bri_PheromoneGroup>Group {0}</Bri_PheromoneGroup>
+  <Bri_NoThralls>No thralls</Bri_NoThralls>
+  <Bri_SelectGroupThralls>Click to select all thralls in this group.\n\nThralls assigned:\n</Bri_SelectGroupThralls>
+  <Bri_AssignToGroup>Assign to group {0}</Bri_AssignToGroup>
+  <Bri_ThrallLabel>{0}</Bri_ThrallLabel>
+  <Bri_BirthIn>Birth in: {0}</Bri_BirthIn>
+  <Bri_AgeNotSuitable>age must be higher than 20 years</Bri_AgeNotSuitable>
+</LanguageData>

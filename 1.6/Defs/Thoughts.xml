@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThoughtDef>
+    <defName>Bri_SoakingWetPositive</defName>
+    <workerClass>Briarkin.ThoughtWorker_SoakingWetPositive</workerClass>
+    <stages>
+      <li>
+        <label>soaking wet (hydrophilic)</label>
+        <description>The water feels amazing on my skin!</description>
+        <baseMoodEffect>13</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <ThoughtDef>
+    <defName>Bri_DrenchedNegative</defName>
+    <workerClass>Briarkin.ThoughtWorker_DrenchedNegative</workerClass>
+    <stages>
+      <li>
+        <label>soaking wet</label>
+        <description>I'm drenched. It's unpleasant.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <ThoughtDef>
+    <defName>Bri_ParasiticBondMood</defName>
+    <workerClass>Briarkin.ThoughtWorker_ParasiticBondMood</workerClass>
+    <thoughtClass>Briarkin.Thought_ParasiticBond</thoughtClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>parasitic bond power</label>
+        <description>I feel the power of my hosts flowing through me.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+    </stages>
+ </ThoughtDef>
+  
+  <ThoughtDef>
+    <defName>Bri_PheromoneAddictionMood</defName>
+    <workerClass>Briarkin.ThoughtWorker_PheromoneAddiction</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>pheromone bliss</label>
+        <description>I feel their presence nearby...</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>pheromone withdrawal</label>
+        <description>I need to speak to them soon.</description>
+        <baseMoodEffect>-30</baseMoodEffect>
+      </li>
+      <li>
+        <label>pheromone nirvana</label>
+        <description>I am theirs completely.</description>
+        <baseMoodEffect>50</baseMoodEffect>
+      </li>
+      <li>
+        <label>pheromone abandonment</label>
+        <description>Why have they forsaken me?</description>
+        <baseMoodEffect>-30</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

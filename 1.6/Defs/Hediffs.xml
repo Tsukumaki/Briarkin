@@ -30,7 +30,7 @@
   <HediffDef ParentName="Bri_HediffBase">
     <defName>Bri_ParasiticBond</defName>
     <label>parasitic bond</label>
-    <description>This person is psychically bonded to a parasite. They are compelled to protect them.</description>
+    <description>This person has a psychic bond with another person. This one appears to be completely one-sided.</description>
     <hediffClass>Briarkin.Hediff_ParasiticBondHost</hediffClass>
     <scenarioCanAdd>false</scenarioCanAdd>
   </HediffDef>
@@ -38,7 +38,7 @@
   <HediffDef ParentName="Bri_HediffBase">
     <defName>Bri_ParasiticPower</defName>
     <label>parasitic power</label>
-    <description>This person draws power from their parasitic bonds.</description>
+    <description>This person draws power from their psychic bonds.</description>
     <hediffClass>Briarkin.Hediff_ParasiticPower</hediffClass>
     <scenarioCanAdd>false</scenarioCanAdd>
   </HediffDef>
@@ -98,7 +98,7 @@
 
   <HediffDef ParentName="Bri_HediffBase">
     <defName>Bri_PheromoneAddiction</defName>
-    <label>pheromone addiction</label>
+    <label>addiction</label>
     <description>This person has inhaled the pheromones of a photogenic individual and is now deeply addicted to them.</description>
     <hediffClass>Briarkin.Hediff_PheromoneAddiction</hediffClass>
     <defaultLabelColor>(1.0, 0.5, 0.8)</defaultLabelColor>

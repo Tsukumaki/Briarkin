@@ -6,7 +6,7 @@
     <stages>
       <li>
         <label>soaking wet (hydrophilic)</label>
-        <description>The water feels amazing on my skin!</description>
+        <description>I'm soaking wet!</description>
         <baseMoodEffect>13</baseMoodEffect>
       </li>
     </stages>
@@ -32,7 +32,7 @@
     <stages>
       <li>
         <label>parasitic bond power</label>
-        <description>I feel the power of my hosts flowing through me.</description>
+        <description>Like many working as one, but only I hold the reins.</description>
         <baseMoodEffect>0</baseMoodEffect>
       </li>
     </stages>
@@ -45,23 +45,23 @@
     <stages>
       <li>
         <label>pheromone bliss</label>
-        <description>I feel their presence nearby...</description>
+        <description>When spoke earlier, it feels good to be acknowledged by them for some reason.</description>
         <baseMoodEffect>5</baseMoodEffect>
       </li>
       <li>
-        <label>pheromone withdrawal</label>
-        <description>I need to speak to them soon.</description>
+        <label>withdrawal</label>
+        <description>Everything I do feels empty, only their smile can bring me joy again.</description>
         <baseMoodEffect>-30</baseMoodEffect>
       </li>
       <li>
-        <label>pheromone nirvana</label>
-        <description>I am theirs completely.</description>
+        <label>single minded dedication</label>
+        <description>I used to be blind to true beauty, not anymore. Every living moment I dedicate to them. Nothing else matters.</description>
         <baseMoodEffect>50</baseMoodEffect>
       </li>
       <li>
-        <label>pheromone abandonment</label>
-        <description>Why have they forsaken me?</description>
-        <baseMoodEffect>-30</baseMoodEffect>
+        <label>abandonment</label>
+        <description>Nothing matters but them. I must be with them again!</description>
+        <baseMoodEffect>-40</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

@@ -81,9 +81,7 @@ The whole event is still foggy in your mind, groups of people encircling your ma
         </li>
         <li Class="ScenPart_GameStartDialog">
           <def>GameStartDialog</def>
-          <text>You stand at the edge of a new beginning, with nothing but the clothes on your back, a loyal companion, and the power that has always been yours. The world took everything from you, but it could not take your beauty, your power, or your will to survive.
-
-Time to rebuild. Time to remind the world why they feared you.</text>
+          <text>The landing was rougher than you expected. When your pod open you are surrounded by a new world. This is familiar to you, very familiar. You wonder if it will go the same way again. Threats of death become begs for attention, anger becomes joy. Disappointment becomes fear, it's always like that isn't it? Everything is temporary, their worship for you is eternal. But fire, fire will only ever stay enemy.</text>
           <closeSound>GameStartSting</closeSound>
         </li>
       </parts>

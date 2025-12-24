@@ -8,7 +8,7 @@ namespace Briarkin
     {
         public static bool Prefix(Pawn_NeedsTracker __instance, ref bool __result)
         {
-            if (__instance.pawn.HasGene(DefsOf.Bri_Entwined) == true)
+            if (__instance.pawn.HasGene(DefsOf.Bri_Entwined))
             {
                 __result = false;
                 return false;

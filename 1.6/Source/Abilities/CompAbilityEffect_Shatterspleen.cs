@@ -19,8 +19,9 @@ namespace Briarkin
         {
             Pawn caster = parent.pawn;
             Messages.Message("Bri_ShatterspleenActivated".Translate(caster.LabelShort), caster, MessageTypeDefOf.NegativeEvent);
-            Utils.DoShatterspleenExplosion(caster);
+            caster.DoShatterspleenExplosion();
             caster.Kill(null);
+            caster.MakeDessicatedCorpse();
         }
     }
 }

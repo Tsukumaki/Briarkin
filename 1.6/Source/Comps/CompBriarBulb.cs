@@ -84,7 +84,7 @@ namespace Briarkin
             GenSpawn.Spawn(newPawn, parent.Position, parent.Map);
             foreach (var skillPair in skillsToGrant)
             {
-                Log.Message($"Setting skill {skillPair.Key.defName} to level {skillPair.Value} for newborn briarkin.");
+                Utils.Log($"Setting skill {skillPair.Key.defName} to level {skillPair.Value} for newborn briarkin.");
                 newPawn.skills.GetSkill(skillPair.Key).Level = skillPair.Value;
             }
 

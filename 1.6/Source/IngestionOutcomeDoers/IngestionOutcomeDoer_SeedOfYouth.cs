@@ -7,7 +7,7 @@ namespace Briarkin
     {
         public override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
         {
-            if (pawn.HasGene(DefsOf.Bri_Photogenic) == true)
+            if (pawn.HasGene(DefsOf.Bri_Photogenic))
             {
                 pawn.ageTracker.AgeBiologicalTicks = (long)(20 * 3600000);
                 pawn.health.hediffSet.hediffs.RemoveAll(h => h.def.chronic);

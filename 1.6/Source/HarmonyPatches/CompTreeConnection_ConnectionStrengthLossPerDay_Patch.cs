@@ -10,7 +10,7 @@ namespace Briarkin
         public static bool Prefix(CompTreeConnection __instance, ref float __result)
         {
             Pawn connector = __instance.ConnectedPawn;
-            if (connector != null && connector.HasGene(DefsOf.Bri_ParasiticBond) == true)
+            if (connector != null && connector.HasGene(DefsOf.Bri_ParasiticBond))
             {
                 __result = 0f;
                 return false;

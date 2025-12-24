@@ -11,7 +11,7 @@ namespace Briarkin
         {
             if (__result.Active)
             {
-                if (p.HasGene(DefsOf.Bri_PheromoneSecretion) == true)
+                if (p.HasGene(DefsOf.Bri_PheromoneSecretion))
                 {
                     Pawn partner = GetBedPartner(p);
                     if (partner != null)

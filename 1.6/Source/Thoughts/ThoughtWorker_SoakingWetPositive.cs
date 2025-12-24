@@ -7,7 +7,7 @@ namespace Briarkin
     {
         public override ThoughtState CurrentStateInternal(Pawn p)
         {
-            return p.health.hediffSet.HasHediff(DefsOf.Bri_Drenched) && p.HasGene(DefsOf.Bri_Hydrophilic) == true;
+            return p.health.hediffSet.HasHediff(DefsOf.Bri_Drenched) && p.HasGene(DefsOf.Bri_Hydrophilic) && p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(DefsOf.Bri_SoakingWetWeather) is null;
         }
     }
 }

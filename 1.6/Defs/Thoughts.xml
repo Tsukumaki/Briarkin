@@ -11,7 +11,21 @@
       </li>
     </stages>
   </ThoughtDef>
-  
+
+  <ThoughtDef>
+    <defName>Bri_SoakingWetWeather</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>soaking wet (hydrophilic)</label>
+        <description>I'm soaking wet!</description>
+        <baseMoodEffect>13</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <ThoughtDef>
     <defName>Bri_DrenchedNegative</defName>
     <workerClass>Briarkin.ThoughtWorker_DrenchedNegative</workerClass>
@@ -23,7 +37,7 @@
       </li>
     </stages>
   </ThoughtDef>
-  
+
   <ThoughtDef>
     <defName>Bri_ParasiticBondMood</defName>
     <workerClass>Briarkin.ThoughtWorker_ParasiticBondMood</workerClass>
@@ -36,8 +50,8 @@
         <baseMoodEffect>0</baseMoodEffect>
       </li>
     </stages>
- </ThoughtDef>
-  
+  </ThoughtDef>
+
   <ThoughtDef>
     <defName>Bri_PheromoneAddictionMood</defName>
     <workerClass>Briarkin.ThoughtWorker_PheromoneAddiction</workerClass>

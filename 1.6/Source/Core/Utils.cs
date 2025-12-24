@@ -38,10 +38,6 @@ namespace Briarkin
 
             RemoveVanillaBond(parasite);
             RemoveVanillaBond(host);
-            if (!parasite.relations.DirectRelationExists(DefsOf.Bri_ParasiticBondRel, host))
-            {
-                parasite.relations.AddDirectRelation(DefsOf.Bri_ParasiticBondRel, host);
-            }
             if (!host.health.hediffSet.HasHediff(DefsOf.Bri_ParasiticBondHediff))
             {
                 var hostHediff = (Hediff_ParasiticBondHost)HediffMaker.MakeHediff(DefsOf.Bri_ParasiticBondHediff, host);
@@ -55,7 +51,13 @@ namespace Briarkin
                 }
                 parasiticPower.AddBond(host);
                 Log($"Successfully formed parasitic bond between {parasite.LabelShort} and {host.LabelShort}.");
-
+                
+                if (!parasite.relations.DirectRelationExists(DefsOf.Bri_ParasiticBondRel, host))
+                {
+                    parasite.relations.AddDirectRelation(DefsOf.Bri_ParasiticBondRel, host);
+                    Log($"Added Bri_ParasiticBondRel relation between {parasite.Name} and {host.Name}");
+                }
+                
                 if (host.RaceProps.Humanlike)
                 {
                     CreateMutualLoveRelationship(parasite, host);
@@ -77,10 +79,12 @@ namespace Briarkin
             if (pawn1.relations.DirectRelationExists(PawnRelationDefOf.Lover, pawn2) is false)
             {
                 pawn1.relations.AddDirectRelation(PawnRelationDefOf.Lover, pawn2);
+                Log($"Created Lover relation from {pawn1.LabelShort} to {pawn2.LabelShort}");
             }
             if (pawn2.relations.DirectRelationExists(PawnRelationDefOf.Lover, pawn1) is false)
             {
                 pawn2.relations.AddDirectRelation(PawnRelationDefOf.Lover, pawn1);
+                Log($"Created Lover relation from {pawn2.LabelShort} to {pawn1.LabelShort}");
             }
         }
 
@@ -215,30 +219,40 @@ namespace Briarkin
             }
         }
 
-        private static Pawn lastExplodedPawn = null;
-        public static void DoShatterspleenExplosion(Pawn source)
+        public static Pawn lastExplodedPawn = null;
+        public static void DoShatterspleenExplosion(this Pawn pawn)
         {
-            if (!source.Spawned || lastExplodedPawn == source) return;
-            lastExplodedPawn = source;
+            if (!pawn.Spawned || lastExplodedPawn == pawn) return;
+            lastExplodedPawn = pawn;
             float radius = 10f;
-            if (source.Map.IsRaining()) radius *= 2f;
+            if (pawn.Map.IsRaining()) radius *= 2f;
 
-            var victims = GenRadial.RadialDistinctThingsAround(source.Position, source.Map, radius, true).OfType<Pawn>()
-                                   .Where(p => p != source)
+            var victims = GenRadial.RadialDistinctThingsAround(pawn.Position, pawn.Map, radius, true).OfType<Pawn>()
+                                   .Where(p => p != pawn)
                                    .ToList();
-            Log($"Shatterspleen triggered by {source.LabelShort} at {source.Position}. Radius: {radius}. Victims: {victims.Count}.");
+            Log($"Shatterspleen triggered by {pawn.LabelShort} at {pawn.Position}. Radius: {radius}. Victims: {victims.Count}.");
 
             foreach (Pawn p in victims)
             {
                 p.health.AddHediff(DefsOf.Bri_ExcessiveBleeding);
                 for (int i = 0; i < 3; i++)
                 {
-                    DamageInfo dinfo = new DamageInfo(DefsOf.Bri_ScratchBleed, 2, 1.0f, -1, source);
+                    DamageInfo dinfo = new DamageInfo(DefsOf.Bri_ScratchBleed, 2, 1.0f, -1, pawn);
                     p.TakeDamage(dinfo);
                 }
             }
 
-            Messages.Message("Bri_ShatterspleenDeath".Translate(source.LabelShort), new TargetInfo(source.Position, source.Map), MessageTypeDefOf.NegativeEvent);
+            Messages.Message("Bri_ShatterspleenDeath".Translate(pawn.LabelShort), new TargetInfo(pawn.Position, pawn.Map), MessageTypeDefOf.NegativeEvent);
+        }
+
+        public static void MakeDessicatedCorpse(this Pawn pawn)
+        {
+            if (pawn.Corpse != null)
+            {
+                pawn.Corpse.Strip();
+                var compRottable = pawn.Corpse.GetComp<CompRottable>();
+                compRottable.RotProgress = compRottable.PropsRot.TicksToDessicated;
+            }
         }
 
         public static void HandleLovinOutcome(Pawn pawnA, Pawn pawnB)

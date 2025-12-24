@@ -13,7 +13,7 @@ namespace Briarkin
             if (extension?.isPhotogenicAbility != true) return;
 
             Pawn pawn = __instance.pawn;
-            if (pawn.Spawned && pawn.HasGene(DefsOf.Bri_Photogenic) == true)
+            if (pawn.Spawned && pawn.HasGene(DefsOf.Bri_Photogenic))
             {
                 if (pawn.Map.IsRaining())
                 {

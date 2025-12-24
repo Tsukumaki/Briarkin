@@ -11,7 +11,7 @@ namespace Briarkin
             {
                 Utils.Log($"Twinid {pawn.LabelShort} reached 100% parasitic evolution. Attempting transformation to Briar Beast.");
                 Pawn parasite = pawn.relations.GetFirstDirectRelationPawn(DefsOf.Bri_ParasiticBondRel);
-                if (parasite?.HasGene(DefsOf.Bri_ParasiticBond) == true)
+                if (parasite.HasGene(DefsOf.Bri_ParasiticBond))
                 {
                     Pawn beast = PawnGenerator.GeneratePawn(DefsOf.Bri_BriarBeast, pawn.Faction);
                     GenSpawn.Spawn(beast, pawn.Position, pawn.Map);

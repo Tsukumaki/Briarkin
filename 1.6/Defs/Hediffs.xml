@@ -18,6 +18,7 @@
     <comps>
       <li Class="HediffCompProperties_Disappears">
         <disappearsAfterTicks>12500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
       </li>
     </comps>
     <stages>

@@ -53,6 +53,7 @@
       <Beauty>25</Beauty>
       <BedRestEffectiveness>1.5</BedRestEffectiveness>
       <MarketValue>5000</MarketValue>
+      <Comfort>0.80</Comfort>
     </statBases>
     <building>
       <bed_humanlike>true</bed_humanlike>

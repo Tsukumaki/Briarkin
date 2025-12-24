@@ -35,7 +35,7 @@ namespace Briarkin
             {
                 explodedPawnsThisTick.Add(__instance);
                 __state = true;
-                Utils.DoShatterspleenExplosion(__instance);
+                __instance.DoShatterspleenExplosion();
             }
             else
             {
@@ -47,12 +47,7 @@ namespace Briarkin
         {
             if (__state)
             {
-                if (__instance.Corpse != null)
-                {
-                    __instance.Corpse.Strip();
-                    var compRottable = __instance.Corpse.GetComp<CompRottable>();
-                    compRottable.RotProgress = compRottable.PropsRot.TicksToDessicated;
-                }
+                __instance.MakeDessicatedCorpse();
             }
 
             if (__instance.HasGene(DefsOf.Bri_ParasiticBond))

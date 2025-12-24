@@ -19,6 +19,7 @@
   <Bri_AssassinsApproachLabel>Assassins Approaching!</Bri_AssassinsApproachLabel>
   <Bri_AssassinsApproachText>The assassins have been spotted near your colony. They are moving to eliminate the Briarkin.</Bri_AssassinsApproachText>
   <Bri_ParasiticBonds>Parasitic Bonds</Bri_ParasiticBonds>
+  <Bri_PheromoneAddiction>{0}: {1}</Bri_PheromoneAddiction>
   <Bri_PheromoneAddictionPenalty>Pheromone withdrawal:\n-6 level to all skills, -12 to social.</Bri_PheromoneAddictionPenalty>
   <Bri_ThrallJoinedColony>{0} has been enthralled by {1} and joined.</Bri_ThrallJoinedColony>
   <Bri_ShatterspleenDeath>{0} exploded in a burst of thorns!</Bri_ShatterspleenDeath>

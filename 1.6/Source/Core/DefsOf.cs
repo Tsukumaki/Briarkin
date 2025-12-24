@@ -57,5 +57,8 @@ namespace Briarkin
 
         public static DamageDef Bri_WaterExplosion;
         [DefAlias("Bri_Entwined") ] public static HediffDef Bri_EntwineHediff;
+        
+        public static ThoughtDef Bri_SoakingWetWeather;
+        public static ThingDef Bri_WaterBed;
     }
 }

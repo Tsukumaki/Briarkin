@@ -182,6 +182,8 @@
       <allowAutoCut>false</allowAutoCut>
       <dieFromToxicFallout>False</dieFromToxicFallout>
       <warnIfMarkedForCut>true</warnIfMarkedForCut>
+      <sowTags Inherit="False">
+      </sowTags>
     </plant>
     <comps>
       <li Class="Briarkin.CompProperties_GauranlenPod">

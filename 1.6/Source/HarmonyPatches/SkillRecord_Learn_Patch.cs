@@ -8,7 +8,7 @@ namespace Briarkin
     {
         public static bool Prefix(SkillRecord __instance)
         {
-            return !__instance.Pawn.HasGene(DefsOf.Bri_Entwined) == true;
+            return !__instance.Pawn.HasGene(DefsOf.Bri_Entwined);
         }
     }
 }

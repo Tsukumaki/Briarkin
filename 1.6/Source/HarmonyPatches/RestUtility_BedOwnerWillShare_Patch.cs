@@ -11,7 +11,7 @@ namespace Briarkin
         {
             if (__result)
             {
-                if (sleeper.HasGene(DefsOf.Bri_PheromoneSecretion) == true)
+                if (sleeper.HasGene(DefsOf.Bri_PheromoneSecretion))
                 {
                     foreach (Pawn owner in bed.OwnersForReading)
                     {

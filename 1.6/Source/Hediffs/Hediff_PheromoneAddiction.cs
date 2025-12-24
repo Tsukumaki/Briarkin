@@ -58,14 +58,7 @@ namespace Briarkin
                 default: return 0f;
             }
         }
-
-        public override string LabelInBrackets
-        {
-            get
-            {
-                return "Bri_PheromoneAddiction".Translate(master?.LabelShort ?? "unknown", Severity.ToStringPercent());
-            }
-        }
+        public override string Label => "Bri_PheromoneAddiction".Translate(master?.LabelShort ?? "unknown", Severity.ToStringPercent());
 
         public override void ExposeData()
         {

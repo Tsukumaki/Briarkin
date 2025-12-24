@@ -37,7 +37,7 @@
 
   <HediffDef ParentName="Bri_HediffBase">
     <defName>Bri_ParasiticPower</defName>
-    <label>parasitic power</label>
+    <label>parasite</label>
     <description>This person draws power from their psychic bonds.</description>
     <hediffClass>Briarkin.Hediff_ParasiticPower</hediffClass>
     <scenarioCanAdd>false</scenarioCanAdd>

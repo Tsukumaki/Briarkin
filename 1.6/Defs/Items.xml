@@ -32,8 +32,8 @@
     <label>amrita</label>
     <description>A long concave leaf, evolved to catch droplets of rain. This unnatural version of the plant is filled with archites that help it keep perfect shape. Taking a bite of these leaves will transfer its regenerative property, rapidly closing wounds and healing scars.</description>
     <graphicData>
-      <texPath>Briarkin/Item/Resource/Amrita</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Briarkin/Item/Amrita</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>
       <DeteriorationRate>2.0</DeteriorationRate>

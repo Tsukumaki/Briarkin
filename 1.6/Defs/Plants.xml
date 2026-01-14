@@ -4,7 +4,7 @@
   <ThingDef Name="BriarkinPlantBase" Abstract="True" ParentName="PlantBaseNonEdible">
     <thingClass>Briarkin.Plant_BriarkinBase</thingClass>
     <graphicData>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Briarkin.Graphic_BriarkinPlant</graphicClass>
     </graphicData>
     <selectable>true</selectable>
     <pathCost>14</pathCost>
@@ -27,8 +27,7 @@
       <Beauty>4</Beauty>
     </statBases>
     <graphicData>
-      <!--<texPath>Briarkin/Plant/WaterBulb</texPath>-->
-      <texPath>UI/Misc/BadTexture</texPath>
+      <texPath>Briarkin/Plant/WaterBulb</texPath>
     </graphicData>
     <plant>
       <growDays>6</growDays>
@@ -53,8 +52,7 @@
       <Beauty>5</Beauty>
     </statBases>
     <graphicData>
-      <!--<texPath>Briarkin/Plant/Amrita</texPath>-->
-      <texPath>UI/Misc/BadTexture</texPath>
+      <texPath>Briarkin/Plant/Amrita</texPath>
     </graphicData>
     <plant>
       <growDays>40</growDays>
@@ -75,8 +73,7 @@
       <Beauty>3</Beauty>
     </statBases>
     <graphicData>
-      <!--<texPath>Briarkin/Plant/CoilingVine</texPath>-->
-      <texPath>UI/Misc/BadTexture</texPath>
+      <texPath>Briarkin/Plant/CoilingVine</texPath>
     </graphicData>
     <plant>
       <growDays>6</growDays>
@@ -98,8 +95,7 @@
       <Beauty>4</Beauty>
     </statBases>
     <graphicData>
-      <!--<texPath>Briarkin/Plant/Weaver</texPath>-->
-      <texPath>UI/Misc/BadTexture</texPath>
+      <texPath>Briarkin/Plant/Weaver</texPath>
     </graphicData>
     <plant>
       <growDays>6</growDays>
@@ -123,8 +119,7 @@
       <Beauty>2</Beauty>
     </statBases>
     <graphicData>
-      <!--<texPath>Briarkin/Plant/VenusMaw</texPath>-->
-      <texPath>UI/Misc/BadTexture</texPath>
+      <texPath>Briarkin/Plant/VenusMaw</texPath>
     </graphicData>
     <plant>
       <growDays>12</growDays>
@@ -147,8 +142,8 @@
       <Beauty>4</Beauty>
     </statBases>
     <graphicData>
-      <!--<texPath>Briarkin/Plant/CurlingFern</texPath>-->
-      <texPath>UI/Misc/BadTexture</texPath>
+      <texPath>Briarkin/Plant/CurlingFern</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <plant>
       <growDays>6</growDays>
@@ -172,8 +167,8 @@
       <ThingDef>Plant_TreeGauranlen</ThingDef>
     </descriptionHyperlinks>
     <graphicData>
-      <!--<texPath>Things/Plant/GauranlenPod</texPath>-->
-      <texPath>UI/Misc/BadTexture</texPath>
+      <texPath>Things/Plant/GauranlenPod</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
     </graphicData>
     <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
     <plant>
@@ -197,8 +192,7 @@
     <description>A strange spiky tree that radiates vanity and opulence. Its invisible gaze full of contempt washes over those who approach. The tree beckons with its unnatural beauty, promising power but demanding a deep alteration in return.</description>
     <thingClass>Briarkin.Plant_SacredTree</thingClass>
     <graphicData>
-      <!--<texPath>Briarkin/Plant/SacredTree</texPath>-->
-      <texPath>UI/Misc/BadTexture</texPath>
+      <texPath>Briarkin/Plant/SacredTree</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shadowData>
         <volume>(0.2, 0.35, 0.13)</volume>

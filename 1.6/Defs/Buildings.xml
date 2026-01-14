@@ -6,7 +6,7 @@
     <label>vine wall</label>
     <description>Large and thick vines that have grown enough to become a literal wall. Even with an axe, it would take a significant amount of time to be cut down, only fire could take down this wall.</description>
     <graphicData>
-      <texPath>Briarkin/Building/VineWall</texPath>
+      <texPath>Briarkin/Building/VineWall_Atlas</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <building>
@@ -32,7 +32,7 @@
     <label>water bed</label>
     <description>An extremely ornate bed. Despite its opulent and grand appearance, it is entirely organic, and alive. Its frame of leaves is surprisingly sturdy, and its membrane serves as a soft mattress. Engineered perfectly for human comfort, it is highly valued by all.</description>
     <graphicData>
-      <texPath>Briarkin/Building/Furniture/WaterBed</texPath>
+      <texPath>Briarkin/Building/WaterBed</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <shaderType>CutoutComplex</shaderType>
       <drawSize>(2.05,2.05)</drawSize>
@@ -78,9 +78,9 @@
     <description>A long table made from wood and leaves. Several long plantoid appendages extend from underneath the table, and will assist those who work using it. Its strange layout and unnatural ability allows it to create most things. The weaving table becomes much more active in rain.</description>
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
-      <texPath>Briarkin/Building/Furniture/WeaversTable</texPath>
+      <texPath>Briarkin/Building/WeaversTable</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(3,1)</drawSize>
+      <drawSize>(3.5,1.5)</drawSize>
       <damageData>
         <cornerTL>Damage/Corner</cornerTL>
         <cornerTR>Damage/Corner</cornerTR>
@@ -148,7 +148,7 @@
     <description>A group of plants clustered together, their large maws gaping open as they await their prey. Despite appearing obvious, some strange psychic influence renders them invisible to the one who did not sow them. When they feel someone they do not know, they snap shut. While weaker than most conventional traps, the teeth of the Venus Maw are curved and jagged, which causes immense bleeding when they are removed.</description>
     <thingClass>Briarkin.Building_TrapVenusMaw</thingClass>
     <graphicData>
-      <texPath>Briarkin/Building/Security/VenusMaw</texPath>
+      <texPath>Briarkin/Plant/VenusMaw/VenusMaw_D</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <damageData>
         <rect>(0,0,1,1)</rect>
@@ -184,13 +184,13 @@
     <label>fern curl</label>
     <description>A few groups of large ferns. Despite their appearance, they are extremely sturdy. They clump together and form a wall, resembling a heart. They psychically know when to part to give passage, and when to close to those their master deem unwelcome.</description>
     <graphicData>
-      <texPath>Briarkin/Building/Door/FernCurl</texPath>
+      <texPath>Briarkin/Plant/CurlingFern</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <damageData>
         <enabled>false</enabled>
       </damageData>
     </graphicData>
-    <uiIconPath>Briarkin/Building/Door/FernCurl_MenuIcon</uiIconPath>
+    <uiIconPath>Briarkin/Building/CurlingFern_MenuIcon</uiIconPath>
     <stuffCategories Inherit="False" />
     <costStuffCount>0</costStuffCount>
     <useStuffTerrainAffordance>false</useStuffTerrainAffordance>

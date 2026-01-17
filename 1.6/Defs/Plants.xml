@@ -14,6 +14,9 @@
         <li>Ground</li>
         <li>Hydroponic</li>
       </sowTags>
+      <dieIfNoSunlight>False</dieIfNoSunlight>
+      <growMinGlow>0</growMinGlow>
+      <growOptimalGlow>0</growOptimalGlow>
     </plant>
   </ThingDef>
 

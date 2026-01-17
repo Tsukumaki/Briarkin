@@ -183,8 +183,9 @@
     <defName>Bri_FernCurl</defName>
     <label>fern curl</label>
     <description>A few groups of large ferns. Despite their appearance, they are extremely sturdy. They clump together and form a wall, resembling a heart. They psychically know when to part to give passage, and when to close to those their master deem unwelcome.</description>
+    <designationCategory Inherit="False" />
     <graphicData>
-      <texPath>Briarkin/Plant/CurlingFern</texPath>
+      <texPath>Briarkin/Building/CurlingFern_Mover</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <damageData>
         <enabled>false</enabled>

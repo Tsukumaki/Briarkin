@@ -5,6 +5,14 @@ namespace Briarkin
 {
     public class Plant_BriarkinBase : Plant
     {
+        public override bool Resting
+        {
+            get
+            {
+                return false;
+            }
+        }
+
         public override float GrowthRate
         {
             get
@@ -35,26 +43,6 @@ namespace Briarkin
                 if (LifeStage == PlantLifeStage.Sowing)
                 {
                     return GraphicSowing;
-                }
-                if (def.plant.pollutedGraphic != null && PositionHeld.IsPolluted(MapHeld))
-                {
-                    return def.plant.pollutedGraphic;
-                }
-                if (def.plant.leaflessImmatureGraphic != null && LeaflessNow && !HarvestableNow)
-                {
-                    return def.plant.leaflessImmatureGraphic;
-                }
-                if (def.plant.leaflessGraphic != null && LeaflessNow && (!sown || !HarvestableNow))
-                {
-                    return def.plant.leaflessGraphic;
-                }
-                if (def.plant.immatureGraphic != null && !HarvestableNow)
-                {
-                    return def.plant.immatureGraphic;
-                }
-                if (base.Graphic is Graphic_BriarkinPlant briarkinPlant)
-                {
-                    return briarkinPlant.SubGraphicFor(this);
                 }
                 return base.Graphic;
             }

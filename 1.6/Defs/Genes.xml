@@ -161,7 +161,7 @@
     <label>hydrophilic</label>
     <description>Carriers of this gene have microscopic pores lining their skin that are dedicated to detecting water. When their body is soaked in water, they experience a pleasant tingling sensation that lights up their whole nervous system.</description>
     <iconPath>Briarkin/Icons/Genes/Hydrophilic</iconPath>
-    <displayCategory>Miscellaneous</displayCategory>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
     <displayOrderInCategory>100</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>
     <biostatMet>-1</biostatMet>

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -20,308 +21,307 @@ namespace Briarkin
         }
     }
 
+    [HotSwappable]
     public class CompPlantTransformer : CompPlantTransformerBase
     {
         private CompProperties_PlantTransformer Props => props as CompProperties_PlantTransformer;
 
+        private static int lastTickTransformed = -1;
+        private static readonly HashSet<int> transformedPlantIds = new HashSet<int>();
+
         public override void TryTransform()
         {
-            var group = CollectGroup();
-            if (group.Count >= Props.minNeighbors + 1)
+            if (lastTickTransformed != Find.TickManager.TicksGame)
             {
+                transformedPlantIds.Clear();
+                lastTickTransformed = Find.TickManager.TicksGame;
+            }
+
+            if (parent is Plant thisPlant && transformedPlantIds.Contains(thisPlant.thingIDNumber))
+            {
+                return;
+            }
+
+            var group = CollectGroup();
+            if (group.Any())
+            {
+                foreach (var plant in group)
+                {
+                    transformedPlantIds.Add(plant.thingIDNumber);
+                }
                 TransformGroup(group);
             }
         }
 
         private List<Plant> CollectGroup()
         {
-            List<Plant> group = new List<Plant>();
-
-            if (parent is Plant thisPlant && thisPlant.Growth >= 1f)
+            if (!(parent is Plant thisPlant) || thisPlant.Growth < 1f)
             {
-                group.Add(thisPlant);
-            }
-            else
-            {
-                return group;
+                return new List<Plant>();
             }
 
             if (Props.checkCondition == TransformationCheckType.Square)
             {
-                CellRect rect = CellRect.CenteredOn(parent.Position, 1);
-                foreach (IntVec3 c in rect)
+                int sideLength = Props.minNeighbors;
+                int requiredCount = sideLength * sideLength;
+
+                for (int dx = 0; dx < sideLength; dx++)
                 {
-                    if (c != parent.Position && c.InBounds(parent.Map))
+                    for (int dz = 0; dz < sideLength; dz++)
                     {
-                        Plant p = c.GetPlant(parent.Map);
-                        if (p is Plant plant && plant.def == parent.def && plant.Growth >= 1f)
+                        IntVec3 corner = thisPlant.Position - new IntVec3(dx, 0, dz);
+                        CellRect rect = new CellRect(corner.x, corner.z, sideLength, sideLength);
+                        
+                        var potentialGroup = new List<Plant>();
+                        bool fit = true;
+
+                        foreach (IntVec3 cell in rect)
                         {
-                            group.Add(plant);
+                            if (!cell.InBounds(parent.Map)) { fit = false; break; }
+                            
+                            Plant p = cell.GetPlant(parent.Map);
+                            if (p != null && p.def == parent.def && p.Growth >= 1f)
+                            {
+                                potentialGroup.Add(p);
+                            }
+                        }
+
+                        if (fit && potentialGroup.Count == requiredCount)
+                        {
+                            return potentialGroup;
+                        }
+                        
+                        if (fit && potentialGroup.Count >= requiredCount - 1 && potentialGroup.Contains(thisPlant))
+                        {
+                             return potentialGroup;
                         }
                     }
                 }
             }
             else if (Props.checkCondition == TransformationCheckType.Line)
             {
-                foreach (IntVec3 dir in GenAdj.CardinalDirections)
+                int length = Props.minNeighbors + 1;
+
+                for (int i = 0; i < length; i++)
                 {
-                    IntVec3 cur = parent.Position + dir;
-                    int plantsInDirection = 0;
-                    while (cur.InBounds(parent.Map))
+                    IntVec3 start = thisPlant.Position - new IntVec3(i, 0, 0);
+                    var potentialGroup = new List<Plant>();
+                    bool fit = true;
+                    for (int j = 0; j < length; j++)
                     {
-                        Plant p = cur.GetPlant(parent.Map);
-                        if (p is Plant plant && plant.def == parent.def && plant.Growth >= 1f)
-                        {
-                            group.Add(plant);
-                            plantsInDirection++;
-                            cur += dir;
-                        }
-                        else break;
+                        IntVec3 cell = start + new IntVec3(j, 0, 0);
+                        Plant p = cell.GetPlant(parent.Map);
+                        if (p != null && p.def == parent.def && p.Growth >= 1f) potentialGroup.Add(p);
+                        else { fit = false; break; }
                     }
+                    if (fit) return potentialGroup;
+                }
+
+                for (int i = 0; i < length; i++)
+                {
+                    IntVec3 start = thisPlant.Position - new IntVec3(0, 0, i);
+                    var potentialGroup = new List<Plant>();
+                    bool fit = true;
+                    for (int j = 0; j < length; j++)
+                    {
+                        IntVec3 cell = start + new IntVec3(0, 0, j);
+                        Plant p = cell.GetPlant(parent.Map);
+                        if (p != null && p.def == parent.def && p.Growth >= 1f) potentialGroup.Add(p);
+                        else { fit = false; break; }
+                    }
+                    if (fit) return potentialGroup;
                 }
             }
+            else
+            {
+                return new List<Plant> { thisPlant };
+            }
 
-            var distinctGroup = group.Distinct().ToList();
-            return distinctGroup;
+            return new List<Plant>();
         }
 
         private void TransformGroup(List<Plant> plants)
         {
-            var map = parent.Map;
-            int minX = plants.Min(p => p.Position.x);
-            int maxX = plants.Max(p => p.Position.x);
-            int minZ = plants.Min(p => p.Position.z);
-            int maxZ = plants.Max(p => p.Position.z);
-            IntVec3 formationCenter = new IntVec3(
-                (minX + maxX) / 2,
-                0,
-                (minZ + maxZ) / 2
-            );
-            Rot4 bestRotation = DetermineBestRotation(Props.resultThingDef, formationCenter, map, plants);
+            Map map = parent.Map;
+            ThingDef resultDef = Props.resultThingDef;
+
+            int minX = int.MaxValue, minZ = int.MaxValue;
+            int maxX = int.MinValue, maxZ = int.MinValue;
 
             foreach (var p in plants)
             {
-                p.Destroy();
+                if (p.Position.x < minX) minX = p.Position.x;
+                if (p.Position.z < minZ) minZ = p.Position.z;
+                if (p.Position.x > maxX) maxX = p.Position.x;
+                if (p.Position.z > maxZ) maxZ = p.Position.z;
             }
 
-            var thing = GenSpawn.Spawn(Props.resultThingDef, formationCenter, map, bestRotation);
+            CellRect plantBounds = new CellRect(minX, minZ, (maxX - minX) + 1, (maxZ - minZ) + 1);
 
-            if (thing.def.CanHaveFaction)
+            if (GetBestRotationAndPosition(resultDef, plantBounds, map, plants, out Rot4 bestRot, out IntVec3 bestPos))
             {
-                thing.SetFaction(Faction.OfPlayer);
-            }
-        }
-
-        private Rot4 DetermineBestRotation(ThingDef def, IntVec3 position, Map map, List<Plant> sourcePlants)
-        {
-            if (def.rotatable is false)
-            {
-                return Rot4.North;
-            }
-            IntVec2 size = def.size;
-
-            List<Rot4> validRotations = GetValidRotationsFromPlantFormation(sourcePlants, def);
-
-            if (validRotations.Count == 0)
-            {
-                validRotations = new List<Rot4> { Rot4.North, Rot4.East, Rot4.South, Rot4.West };
-            }
-
-            Dictionary<Rot4, float> rotationScores = new Dictionary<Rot4, float>();
-
-            foreach (Rot4 rot in validRotations)
-            {
-                float score = 0f;
-                float elongatedScore = ScoreElongatedOrientation(def, rot);
-                float interactionScore = ScoreInteractionAccessibility(def, position, rot, map);
-                float wallScore = ScoreFacingAwayFromWalls(def, position, rot, map);
-                score = elongatedScore + interactionScore + wallScore;
-                rotationScores[rot] = score;
-            }
-
-            var bestRotation = rotationScores.OrderByDescending(kvp => kvp.Value).First().Key;
-            return bestRotation;
-        }
-
-        private List<Rot4> GetValidRotationsFromPlantFormation(List<Plant> plants, ThingDef buildingDef)
-        {
-            List<Rot4> validRotations = new List<Rot4>();
-
-            if (plants.Count <= 1 || (buildingDef.size.x == 1 && buildingDef.size.z == 1))
-            {
-                return validRotations;
-            }
-
-            if (Props.checkCondition == TransformationCheckType.Line)
-            {
-                bool hasHorizontalSpread = false;
-                bool hasVerticalSpread = false;
-
-                IntVec3 firstPos = plants[0].Position;
-
-                foreach (Plant plant in plants)
+                foreach (var p in plants)
                 {
-                    if (plant.Position.x != firstPos.x)
-                    {
-                        hasHorizontalSpread = true;
-                    }
-                    if (plant.Position.z != firstPos.z)
-                    {
-                        hasVerticalSpread = true;
-                    }
+                    if (!p.Destroyed) p.Destroy();
                 }
-                if (hasHorizontalSpread && !hasVerticalSpread)
-                {
-                    validRotations.Add(Rot4.North);
-                    validRotations.Add(Rot4.South);
-                }
-                else if (hasVerticalSpread && !hasHorizontalSpread)
-                {
-                    validRotations.Add(Rot4.East);
-                    validRotations.Add(Rot4.West);
-                }
-            }
-            return validRotations;
-        }
 
-        private float ScoreElongatedOrientation(ThingDef def, Rot4 rot)
-        {
-            IntVec2 size = def.size;
-            IntVec2 rotatedSize;
-
-            if (rot == Rot4.North || rot == Rot4.South)
-            {
-                rotatedSize = size;
+                var thing = GenSpawn.Spawn(resultDef, bestPos, map, bestRot);
+                if (thing.def.CanHaveFaction)
+                {
+                    thing.SetFaction(Faction.OfPlayer);
+                }
             }
             else
             {
-                rotatedSize = new IntVec2(size.z, size.x);
+                Log.Warning($"[PlantTransformer] Could not fit {resultDef.defName} into the plant shape.");
             }
-
-
-            if (rotatedSize.x > rotatedSize.z)
-            {
-                return 10f;
-            }
-            else if (rotatedSize.x < rotatedSize.z)
-            {
-                return 0f;
-            }
-
-            return 5f;
         }
 
-        private float ScoreInteractionAccessibility(ThingDef def, IntVec3 position, Rot4 rot, Map map)
+        private bool GetBestRotationAndPosition(ThingDef def, CellRect plantBounds, Map map, List<Plant> plants, out Rot4 finalRot, out IntVec3 finalPos)
         {
-            float score = 0f;
+            var candidates = new List<PlacementCandidate>();
+            bool hasInteractionCell = def.hasInteractionCell;
 
-            if (def.hasInteractionCell)
+            for (int i = 0; i < 4; i++)
             {
-                IntVec3 interactionCell = ThingUtility.InteractionCellWhenAt(def, position, rot, map);
+                Rot4 rot = new Rot4(i);
+                IntVec2 rotatedSize = rot.IsHorizontal ? new IntVec2(def.size.z, def.size.x) : def.size;
 
-                if (interactionCell.InBounds(map))
+                if (rotatedSize.x == plantBounds.Width && rotatedSize.z == plantBounds.Height)
                 {
-                    Building edifice = interactionCell.GetEdifice(map);
-                    bool isBlocked = interactionCell.Filled(map) ||
-                                   (edifice != null && !(edifice is Building_Door));
-
-                    if (!isBlocked)
+                    foreach (IntVec3 cell in plantBounds)
                     {
-                        IntVec3 beyondCell = interactionCell + rot.FacingCell;
-                        if (beyondCell.InBounds(map) && beyondCell.Standable(map))
+                        if (GenAdj.OccupiedRect(cell, rot, def.size) == plantBounds)
                         {
-                            score += 25f;
-                        }
-                        else
-                        {
-                            score += 15f;
+                            candidates.Add(new PlacementCandidate { Rotation = rot, Position = cell });
+                            break;
                         }
                     }
-                    else
+                }
+            }
+
+            if (candidates.Count == 0)
+            {
+                finalRot = Rot4.North;
+                finalPos = plantBounds.CenterCell;
+                return false;
+            }
+
+            if (hasInteractionCell)
+            {
+                for (int i = candidates.Count - 1; i >= 0; i--)
+                {
+                    var cand = candidates[i];
+                    IntVec3 interactCell = ThingUtility.InteractionCellWhenAt(def, cand.Position, cand.Rotation, map);
+                    
+                    if (!interactCell.InBounds(map) || !interactCell.Standable(map))
                     {
-                        score -= 100f;
+                        candidates.RemoveAt(i);
                     }
                 }
             }
-            return score;
+
+            if (candidates.Count == 0)
+            {
+                return GetBestRotationAndPosition_GeometricOnly(def, plantBounds, out finalRot, out finalPos);
+            }
+
+            var plantPositions = new HashSet<IntVec3>(plants.Select(p => p.Position));
+            IntVec3? internalGapCell = null;
+            foreach (var cell in plantBounds)
+            {
+                if (!plantPositions.Contains(cell))
+                {
+                    internalGapCell = cell;
+                    break; 
+                }
+            }
+
+            foreach (var cand in candidates)
+            {
+                cand.Score = 0;
+
+                if (!hasInteractionCell && internalGapCell.HasValue)
+                {
+                    IntVec3 faceCell = cand.Position + cand.Rotation.FacingCell; 
+                    IntVec3 fictionalInteraction = ThingUtility.InteractionCellWhenAt(def, cand.Position, cand.Rotation, map);
+                    if (fictionalInteraction == internalGapCell.Value)
+                    {
+                        cand.Score += 1000;
+                    }
+                }
+
+                CellRect rect = GenAdj.OccupiedRect(cand.Position, cand.Rotation, def.size);
+                int freeCells = 0;
+                
+                IEnumerable<IntVec3> frontEdge = GetEdgeCells(rect, cand.Rotation);
+                
+                foreach (var cell in frontEdge)
+                {
+                    IntVec3 frontCell = cell + cand.Rotation.FacingCell;
+                    if (frontCell.InBounds(map) && frontCell.Standable(map) && map.thingGrid.ThingsListAt(frontCell).Count == 0)
+                    {
+                        freeCells++;
+                    }
+                }
+                cand.Score += freeCells;
+            }
+
+            var bestCandidate = candidates.OrderByDescending(x => x.Score).ThenBy(x => Rand.Value).First();
+            finalRot = bestCandidate.Rotation;
+            finalPos = bestCandidate.Position;
+            return true;
         }
 
-        private float ScoreFacingAwayFromWalls(ThingDef def, IntVec3 position, Rot4 rot, Map map)
+        private bool GetBestRotationAndPosition_GeometricOnly(ThingDef def, CellRect plantBounds, out Rot4 rot, out IntVec3 pos)
         {
-            float score = 0f;
-            IntVec3 facingDirection = rot.FacingCell;
-            int wallsInFront = 0;
-            int wallsBehind = 0;
-            int openSpaceInFront = 0;
-            int checkDepth = Mathf.Max(def.size.x, def.size.z) + 2;
-
-            for (int i = 1; i <= checkDepth; i++)
+            for (int i = 0; i < 4; i++)
             {
-                IntVec3 frontCell = position + (facingDirection * i);
-                IntVec3 backCell = position - (facingDirection * i);
-
-                if (frontCell.InBounds(map))
+                Rot4 r = new Rot4(i);
+                IntVec2 rotatedSize = r.IsHorizontal ? new IntVec2(def.size.z, def.size.x) : def.size;
+                if (rotatedSize.x == plantBounds.Width && rotatedSize.z == plantBounds.Height)
                 {
-                    if (IsWallOrEdge(frontCell, map))
+                    foreach (IntVec3 cell in plantBounds)
                     {
-                        wallsInFront++;
-                    }
-                    else if (frontCell.Standable(map))
-                    {
-                        openSpaceInFront++;
-                    }
-                }
-                else
-                {
-                    wallsInFront++;
-                }
-
-                if (backCell.InBounds(map) && IsWallOrEdge(backCell, map))
-                {
-                    wallsBehind++;
-                }
-            }
-
-
-            score += openSpaceInFront * 8f;
-            score += wallsBehind * 5f;
-            score -= wallsInFront * 12f;
-
-            CellRect occupiedRect = GenAdj.OccupiedRect(position, rot, def.size);
-
-            foreach (IntVec3 cell in occupiedRect.AdjacentCells)
-            {
-                if (!cell.InBounds(map)) continue;
-
-                if (IsWallOrEdge(cell, map))
-                {
-                    IntVec3 dirToWall = cell - position;
-                    float alignment = Vector3.Dot(facingDirection.ToVector3(), dirToWall.ToVector3().normalized);
-
-                    if (alignment > 0.3f)
-                    {
-                        score -= 8f;
-                    }
-                    else if (alignment < -0.3f)
-                    {
-                        score += 4f;
+                        if (GenAdj.OccupiedRect(cell, r, def.size) == plantBounds)
+                        {
+                            rot = r;
+                            pos = cell;
+                            return true;
+                        }
                     }
                 }
             }
-
-            return score;
-        }
-
-        private bool IsWallOrEdge(IntVec3 cell, Map map)
-        {
-            if (!cell.InBounds(map)) return true;
-
-            Building edifice = cell.GetEdifice(map);
-            if (edifice != null)
-            {
-                return true;
-            }
+            rot = Rot4.North;
+            pos = plantBounds.CenterCell;
             return false;
+        }
+
+        private IEnumerable<IntVec3> GetEdgeCells(CellRect rect, Rot4 side)
+        {
+            if (side == Rot4.North)
+            {
+                for (int x = rect.minX; x <= rect.maxX; x++) yield return new IntVec3(x, 0, rect.maxZ);
+            }
+            else if (side == Rot4.South)
+            {
+                for (int x = rect.minX; x <= rect.maxX; x++) yield return new IntVec3(x, 0, rect.minZ);
+            }
+            else if (side == Rot4.East)
+            {
+                for (int z = rect.minZ; z <= rect.maxZ; z++) yield return new IntVec3(rect.maxX, 0, z);
+            }
+            else
+            {
+                for (int z = rect.minZ; z <= rect.maxZ; z++) yield return new IntVec3(rect.minX, 0, z);
+            }
+        }
+
+        private class PlacementCandidate
+        {
+            public Rot4 Rotation;
+            public IntVec3 Position;
+            public int Score;
         }
     }
 }

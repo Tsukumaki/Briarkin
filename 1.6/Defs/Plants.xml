@@ -40,7 +40,7 @@
       <li Class="Briarkin.CompProperties_PlantTransformer">
         <resultThingDef>Bri_WaterBed</resultThingDef>
         <checkCondition>Square</checkCondition>
-        <minNeighbors>3</minNeighbors>
+        <minNeighbors>2</minNeighbors>
       </li>
     </comps>
   </ThingDef>

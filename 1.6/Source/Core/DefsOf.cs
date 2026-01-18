@@ -60,5 +60,6 @@ namespace Briarkin
         
         public static ThoughtDef Bri_SoakingWetWeather;
         public static ThingDef Bri_WaterBed;
+        public static ThingDef Bri_Plant_CoilingVine;
     }
 }

@@ -5,7 +5,7 @@
     <defName>Bri_UnnaturalBeauty</defName>
     <label>unnatural beauty</label>
     <description>Carriers of this gene have unnaturally beautiful facial and physical features that transcend personal or cultural preferences. While all who lay eyes on them consider them to be the pinnacle of beauty, none can describe exactly why. As a result of this strange power, carriers of this gene are considered incredibly valuable.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/UnnaturalBeauty</iconPath>
+    <iconPath>UI/Genes/UnnaturalBeauty</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>100</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>
@@ -23,7 +23,7 @@
     <defName>Bri_Photogenic</defName>
     <label>photogenic</label>
     <description>Carriers of this gene possess archites that can manipulate plant life in or around living beings. The plant life they create is unnatural, and courses through their skin, which grants them the ability to drink and eat through it.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/Photogenic</iconPath>
+    <iconPath>UI/Genes/Photogenic</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>200</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
@@ -42,7 +42,7 @@
     <label>entwined</label>
     <geneClass>Briarkin.Gene_Entwined</geneClass>
     <description>Carriers of this gene have been afflicted by archite-grown plants. This has completely destroyed and rebuilt many parts of the body, including the nervous system. An Entwined is no longer human, be it at a biological or psychological level. Entwined keep the skills they had previously, but they can no longer learn or forget, they are nothing but a memory.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/Entwined</iconPath>
+    <iconPath>UI/Genes/Entwined</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>300</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>
@@ -64,7 +64,7 @@
     <label>parasitic bond</label>
     <geneClass>Briarkin.Gene_ParasiticBond</geneClass>
     <description>Carriers of this gene bond to a host when making love, draining them of some unseen power that the carrier uses to become stronger. An endless number of these bonds can be applied to different individuals. Unlike a normal psychic bond, the parasite feels nothing toward their hosts, but hosts are still dependent on their parasites.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/ParasiticBond</iconPath>
+    <iconPath>UI/Genes/ParasiticBond</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>400</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
@@ -80,7 +80,7 @@
     <label>green thumb</label>
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene are capable of seeding plants by tearing off small pieces of their own body and planting it in the ground. A wide variety of plants can be created this way, all of them unnatural.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/GreenThumb</iconPath>
+    <iconPath>UI/Genes/GreenThumb</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>500</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>
@@ -97,7 +97,7 @@
     <geneClass>Briarkin.Gene_PheromoneSecretion</geneClass>
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene can grow plant cells inside of their own body, dedicated to the production of a unique pheromone that renders any who inhale it deeply addicted to them.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/PheromoneSecretion</iconPath>
+    <iconPath>UI/Genes/PheromoneSecretion</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>60</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
@@ -113,7 +113,7 @@
     <label>briar's grip</label>
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene gain the ability to "inject" plant life directly in other living beings' bodies. This allows them to halt other's movements completely for a short time, or to integrate nature directly in their nervous systems.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/BriarsGrip</iconPath>
+    <iconPath>UI/Genes/BriarsGrip</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>700</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
@@ -129,7 +129,7 @@
     <label>seedling</label>
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene can use their own body mass to create impossible flora. A wide variety of plants can be created this way, all of them unnatural. The carrier does not survive this process and is fully transformed into the newly created plant.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/Seedling</iconPath>
+    <iconPath>UI/Genes/Seedling</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>800</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
@@ -145,7 +145,7 @@
     <label>shatterspleen</label>
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene generate very thin thorns right beneath their skin. They can be expelled at any time to deal large amounts of damage to anyone nearby and cause them to bleed profusely. The carrier does not survive this process, shedding their skin and flesh entirely and leaving only a skeleton behind.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/Shatterspleen</iconPath>
+    <iconPath>UI/Genes/Shatterspleen</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>900</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
@@ -160,7 +160,7 @@
     <defName>Bri_Hydrophilic</defName>
     <label>hydrophilic</label>
     <description>Carriers of this gene have microscopic pores lining their skin that are dedicated to detecting water. When their body is soaked in water, they experience a pleasant tingling sensation that lights up their whole nervous system.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/Hydrophilic</iconPath>
+    <iconPath>UI/Genes/Hydrophilic</iconPath>
     <displayCategory>ResistanceAndWeakness</displayCategory>
     <displayOrderInCategory>100</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>
@@ -170,14 +170,18 @@
   <GeneDef Name="Bri_GeneGenderBase" Abstract="True">
     <displayCategory>Reproduction</displayCategory>
     <randomChosen>true</randomChosen>
-    <exclusionTags><li>Gender</li></exclusionTags>
+    <exclusionTags>
+      <li>Gender</li>
+    </exclusionTags>
     <biostatCpx>0</biostatCpx>
   </GeneDef>
 
   <GeneDef Name="Bri_GeneSkinColorBase" Abstract="True">
     <displayCategory>Cosmetic_Skin</displayCategory>
     <randomChosen>true</randomChosen>
-    <exclusionTags><li>SkinColorOverride</li></exclusionTags>
+    <exclusionTags>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
     <biostatCpx>0</biostatCpx>
   </GeneDef>
   <GeneDef ParentName="Bri_GeneGenderBase">
@@ -185,7 +189,7 @@
     <label>female</label>
     <geneClass>Briarkin.Gene_Gender</geneClass>
     <description>Carriers of this gene are always female.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/Female</iconPath>
+    <iconPath>UI/Genes/Female</iconPath>
     <displayCategory>Reproduction</displayCategory>
   </GeneDef>
 
@@ -194,7 +198,7 @@
     <label>male</label>
     <geneClass>Briarkin.Gene_Gender</geneClass>
     <description>Carriers of this gene are always male.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/Male</iconPath>
+    <iconPath>UI/Genes/Male</iconPath>
     <displayCategory>Reproduction</displayCategory>
   </GeneDef>
 
@@ -202,7 +206,7 @@
     <defName>Bri_BriarHair</defName>
     <label>briar hair</label>
     <description>Carriers of this gene have briars entwined within their hair.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/BriarHair</iconPath>
+    <iconPath>UI/Genes/BriarHair</iconPath>
     <displayCategory>Cosmetic</displayCategory>
     <renderNodeProperties>
       <li>
@@ -227,7 +231,7 @@
     <defName>Bri_BriarSkin</defName>
     <label>briar skin</label>
     <description>Carriers of this gene have briars entwining their bodies.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/BriarSkin</iconPath>
+    <iconPath>UI/Genes/BriarSkin</iconPath>
     <displayCategory>Cosmetic</displayCategory>
     <skinColorBase>(0.7, 0.9, 0.7)</skinColorBase>
     <skinColorOverride>(0.7, 0.9, 0.7)</skinColorOverride>
@@ -252,7 +256,7 @@
     <defName>Bri_Unmotivated</defName>
     <label>unmotivated</label>
     <description>Carriers of this gene struggle to involve themselves in any type of work, not due to a lack of interest but of motivation. No matter what, they always feel that someone else could do the work for them.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/Unmotivated</iconPath>
+    <iconPath>UI/Genes/Unmotivated</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>200</displayOrderInCategory>
     <biostatCpx>2</biostatCpx>
@@ -266,7 +270,7 @@
     <defName>Bri_Needy</defName>
     <label>needy</label>
     <description>Carriers of this gene have a genetic instinct of superiority, and constantly feel the need to be treated better than others. They grow increasingly annoyed if not given the treatment they believe they deserve.</description>
-    <iconPath>Briarkin/Textures/UI/Genes/Needy</iconPath>
+    <iconPath>UI/Genes/Needy</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>300</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>
@@ -277,5 +281,5 @@
       </li>
     </forcedTraits>
   </GeneDef>
-  
+
 </Defs>

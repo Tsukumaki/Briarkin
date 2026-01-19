@@ -10,7 +10,7 @@
   <Bri_TransformArcheanSeed>Transform into Archean Seed</Bri_TransformArcheanSeed>
   <Bri_AssignSelectedToGroup>Assign selected thralls to Group {0}</Bri_AssignSelectedToGroup>
   <Bri_RainCallerTriggered>Rain Caller destroyed, rain begins.</Bri_RainCallerTriggered>
-  <Bri_RainCallerTriggeredTorrential>Rain Caller destroyed, torrential rain begins!</Bri_RainCallerTriggeredTorrential>
+  <Bri_RainCallerTriggeredTorrential>A Rain Caller bursts open, dark clouds begin to gather...</Bri_RainCallerTriggeredTorrential>
   <Bri_TouchSacredTree>Touch Sacred Tree</Bri_TouchSacredTree>
   <Bri_BriarBirth>{0} has emerged from the bulb.</Bri_BriarBirth>
   <Bri_WaterBulbTwinid>A Water Bulb has become a Twinid.</Bri_WaterBulbTwinid>
@@ -20,7 +20,7 @@
   <Bri_AssassinsApproachText>The assassins have been spotted near your colony. They are moving to eliminate the Briarkin.</Bri_AssassinsApproachText>
   <Bri_ParasiticBonds>Parasitic Bonds</Bri_ParasiticBonds>
   <Bri_PheromoneAddiction>{0} addiction ({1})</Bri_PheromoneAddiction>
-  <Bri_PheromoneAddictionPenalty>Pheromone withdrawal:\n-6 level to all skills, -12 to social.</Bri_PheromoneAddictionPenalty>
+  <Bri_PheromoneAddictionPenalty>Cerebral adaptation: The subject's pleasure centers are being re-wired, the source of their addiction is the only thing they can consider.\n-6 level to all skills, -12 to social.</Bri_PheromoneAddictionPenalty>
   <Bri_ThrallJoinedColony>{0} has been enthralled by {1} and joined.</Bri_ThrallJoinedColony>
   <Bri_ShatterspleenDeath>{0} exploded in a burst of thorns!</Bri_ShatterspleenDeath>
   <Bri_SeedOfYouthUsed>{0} used the Seed of Youth.</Bri_SeedOfYouthUsed>

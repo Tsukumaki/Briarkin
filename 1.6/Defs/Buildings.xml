@@ -8,6 +8,7 @@
     <graphicData>
       <texPath>Briarkin/Building/VineWall_Atlas</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
     </graphicData>
     <building>
       <paintable>false</paintable>

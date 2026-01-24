@@ -3,6 +3,7 @@ using Verse;
 
 namespace Briarkin
 {
+    [HotSwappable]
     public class Plant_BriarkinBase : Plant
     {
         public override bool Resting
@@ -29,7 +30,7 @@ namespace Briarkin
         public override void TickLong()
         {
             base.TickLong();
-            if (Growth >= 1f)
+            if (Growth >= CompPlantTransformer.TransformationGrowthThreshold)
             {
                 var comp = GetComp<CompPlantTransformerBase>();
                 comp?.TryTransform();

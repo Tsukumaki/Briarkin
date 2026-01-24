@@ -36,13 +36,13 @@ namespace Briarkin
                 transformedPlantIds.Clear();
                 lastTickTransformed = Find.TickManager.TicksGame;
             }
-
-            if (parent is Plant thisPlant && transformedPlantIds.Contains(thisPlant.thingIDNumber))
+            var thisPlant = parent as Plant;
+            if (transformedPlantIds.Contains(thisPlant.thingIDNumber))
             {
                 return;
             }
 
-            var group = CollectGroup();
+            var group = CollectGroup(thisPlant);
             if (group.Any())
             {
                 foreach (var plant in group)
@@ -53,13 +53,10 @@ namespace Briarkin
             }
         }
 
-        private List<Plant> CollectGroup()
-        {
-            if (!(parent is Plant thisPlant) || thisPlant.Growth < 1f)
-            {
-                return new List<Plant>();
-            }
+        public const float TransformationGrowthThreshold = 0.999f;
 
+        private List<Plant> CollectGroup(Plant thisPlant)
+        {
             if (Props.checkCondition == TransformationCheckType.Square)
             {
                 int sideLength = Props.minNeighbors;
@@ -80,7 +77,7 @@ namespace Briarkin
                             if (!cell.InBounds(parent.Map)) { fit = false; break; }
                             
                             Plant p = cell.GetPlant(parent.Map);
-                            if (p != null && p.def == parent.def && p.Growth >= 1f)
+                            if (p != null && p.def == parent.def && p.Growth >= TransformationGrowthThreshold)
                             {
                                 potentialGroup.Add(p);
                             }
@@ -111,7 +108,7 @@ namespace Briarkin
                     {
                         IntVec3 cell = start + new IntVec3(j, 0, 0);
                         Plant p = cell.GetPlant(parent.Map);
-                        if (p != null && p.def == parent.def && p.Growth >= 1f) potentialGroup.Add(p);
+                        if (p != null && p.def == parent.def && p.Growth >= TransformationGrowthThreshold) potentialGroup.Add(p);
                         else { fit = false; break; }
                     }
                     if (fit) return potentialGroup;
@@ -126,7 +123,7 @@ namespace Briarkin
                     {
                         IntVec3 cell = start + new IntVec3(0, 0, j);
                         Plant p = cell.GetPlant(parent.Map);
-                        if (p != null && p.def == parent.def && p.Growth >= 1f) potentialGroup.Add(p);
+                        if (p != null && p.def == parent.def && p.Growth >= TransformationGrowthThreshold) potentialGroup.Add(p);
                         else { fit = false; break; }
                     }
                     if (fit) return potentialGroup;

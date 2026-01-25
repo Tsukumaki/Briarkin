@@ -219,8 +219,8 @@
     <description>A strange bulb that will birth a new Briarkin after 5 days.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Briarkin/Building/Natural/BriarBulb</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Briarkin/Building/BriarBulb</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
@@ -247,8 +247,8 @@
     <description>A 2x2 bulb that, when destroyed, triggers torrential rain.</description>
     <thingClass>Briarkin.Building_RainCaller</thingClass>
     <graphicData>
-      <texPath>Briarkin/Building/Natural/RainCaller</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Briarkin/Building/RainCaller</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>
     <building>

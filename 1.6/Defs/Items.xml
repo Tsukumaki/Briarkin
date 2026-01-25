@@ -52,8 +52,8 @@
     <label>seed of youth</label>
     <description>A seed roughly the size of a closed fist. Despite its size, Photogenic humans can swallow the seed easily. This causes some strange mechanism in their body to rejuvenate them, healing most age related problems and bringing them back to the peak of their life.</description>
     <graphicData>
-      <texPath>Briarkin/Item/Drug/SeedOfYouth</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Briarkin/Item/SeedOfYouth</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>
       <DeteriorationRate>6</DeteriorationRate>

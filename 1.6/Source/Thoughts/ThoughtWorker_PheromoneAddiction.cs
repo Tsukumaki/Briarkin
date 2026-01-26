@@ -27,5 +27,15 @@ namespace Briarkin
 
             return ThoughtState.Inactive;
         }
+
+        public override string PostProcessDescription(Pawn p, string description)
+        {
+            var addiction = p.GetAddictionHediff();
+            if (addiction != null && addiction.master != null)
+            {
+                return description.Formatted(p.Named("PAWN"), addiction.master.Named("BRIARKIN"));
+            }
+            return base.PostProcessDescription(p, description);
+        }
     }
 }

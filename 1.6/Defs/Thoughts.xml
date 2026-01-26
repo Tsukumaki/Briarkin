@@ -59,22 +59,22 @@
     <stages>
       <li>
         <label>pheromone bliss</label>
-        <description>When we spoke earlier, it felt good to be acknowledged by them for some reason.</description>
+        <description>When we spoke earlier, it felt good to be acknowledged by {BRIARKIN} for some reason.</description>
         <baseMoodEffect>5</baseMoodEffect>
       </li>
       <li>
         <label>withdrawal</label>
-        <description>Everything I do feels empty, only their smile can bring me joy again.</description>
+        <description>Everything I do feels empty, only {BRIARKIN}'s smile can bring me joy again.</description>
         <baseMoodEffect>-30</baseMoodEffect>
       </li>
       <li>
         <label>single minded dedication</label>
-        <description>I used to be blind to true beauty, not anymore. Every living moment I dedicate to them. Nothing else matters.</description>
+        <description>I used to be blind to true beauty, not anymore. Every living moment I dedicate to {BRIARKIN}. Nothing else matters.</description>
         <baseMoodEffect>50</baseMoodEffect>
       </li>
       <li>
         <label>abandonment</label>
-        <description>Nothing matters but them. I must be with them again!</description>
+        <description>Nothing matters but {BRIARKIN}. I must be with {BRIARKIN} again!</description>
         <baseMoodEffect>-40</baseMoodEffect>
       </li>
     </stages>

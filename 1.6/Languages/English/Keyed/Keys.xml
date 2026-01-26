@@ -20,14 +20,14 @@
   <Bri_AssassinsApproachText>The assassins have been spotted near your colony. They are moving to eliminate the Briarkin.</Bri_AssassinsApproachText>
   <Bri_ParasiticBonds>Parasitic Bonds</Bri_ParasiticBonds>
   <Bri_PheromoneAddiction>{0} addiction ({1})</Bri_PheromoneAddiction>
-  <Bri_PheromoneAddictionPenalty>Cerebral adaptation: The subject's pleasure centers are being re-wired, the source of their addiction is the only thing they can consider.\n-6 level to all skills, -12 to social.</Bri_PheromoneAddictionPenalty>
+  <Bri_PheromoneAddictionPenalty>Cerebral adaptation: The subject's pleasure centers are being re-wired, the source of {BRIARKIN_possessive} addiction is the only thing {BRIARKIN_pronoun} can consider.\n-6 level to all skills, -12 to social.</Bri_PheromoneAddictionPenalty>
   <Bri_ThrallJoinedColony>{0} has been enthralled by {1} and joined.</Bri_ThrallJoinedColony>
   <Bri_ShatterspleenDeath>{0} exploded in a burst of thorns!</Bri_ShatterspleenDeath>
   <Bri_SeedOfYouthUsed>{0} used the Seed of Youth.</Bri_SeedOfYouthUsed>
   <Bri_SeedOfYouthFailed>{0} failed to use the Seed of Youth (Not Photogenic).</Bri_SeedOfYouthFailed>
   <Bri_RequiresGreenThumb>{0} requires Green Thumb gene.</Bri_RequiresGreenThumb>
   <Bri_BondsCount>Bond count: {0}</Bri_BondsCount>
-  <Bri_ShatterspleenActivated>{0} has expelled their thorns!</Bri_ShatterspleenActivated>
+  <Bri_ShatterspleenActivated>{0_labelShort} has expelled {0_possessive} thorns!</Bri_ShatterspleenActivated>
   <Bri_PheromoneGroup>Group {0}</Bri_PheromoneGroup>
   <Bri_NoThralls>No thralls</Bri_NoThralls>
   <Bri_SelectGroupThralls>Click to select all thralls in this group.\n\nThralls assigned:\n</Bri_SelectGroupThralls>

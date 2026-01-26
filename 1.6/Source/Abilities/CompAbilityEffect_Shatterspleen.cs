@@ -18,7 +18,7 @@ namespace Briarkin
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
             Pawn caster = parent.pawn;
-            Messages.Message("Bri_ShatterspleenActivated".Translate(caster.LabelShort), caster, MessageTypeDefOf.NegativeEvent);
+            Messages.Message("Bri_ShatterspleenActivated".Translate(caster), caster, MessageTypeDefOf.NegativeEvent);
             caster.DoShatterspleenExplosion();
             caster.Kill(null);
             caster.MakeDessicatedCorpse();

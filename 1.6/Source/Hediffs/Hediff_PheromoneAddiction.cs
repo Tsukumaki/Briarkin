@@ -21,7 +21,7 @@ namespace Briarkin
                 var baseTip = base.TipStringExtra;
                 if (IsInWithdrawalPhase)
                 {
-                    baseTip += "\n" + "Bri_PheromoneAddictionPenalty".Translate();
+                    baseTip += "\n" + "Bri_PheromoneAddictionPenalty".Translate(pawn.Named("PAWN"), master.Named("BRIARKIN"));
                 }
                 return baseTip;
             }

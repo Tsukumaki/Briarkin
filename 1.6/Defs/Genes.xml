@@ -11,8 +11,7 @@
     <biostatCpx>1</biostatCpx>
     <biostatArc>1</biostatArc>
     <statOffsets>
-      <PawnBeauty>6</PawnBeauty>
-      <MarketValue>2000</MarketValue>
+      <PawnBeauty>4</PawnBeauty>
     </statOffsets>
     <exclusionTags>
       <li>Beauty</li>
@@ -98,11 +97,10 @@
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene can grow plant cells inside of their own body, dedicated to the production of a unique pheromone that renders any who inhale it deeply addicted to them.</description>
     <iconPath>Briarkin/UI/Genes/PheromoneSecretion</iconPath>
-    <displayCategory>Archite</displayCategory>
+    <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>60</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
-    <biostatMet>-2</biostatMet>
-    <biostatArc>1</biostatArc>
+    <biostatMet>-4</biostatMet>
     <abilities>
       <li>Bri_ReleasePheromones</li>
     </abilities>

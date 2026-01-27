@@ -25,6 +25,7 @@ namespace Briarkin
         public static HediffDef Bri_Drenched;
         public static DamageDef Bri_ScratchBleed;
         public static AbilityDef Bri_Entwine;
+        public static AbilityDef Bri_Shatterspleen;
         public static ThingDef Bri_WeaversTable;
         public static ThingDef Bri_BriarBulb;
         public static ThingDef Bri_SeedOfYouth;
@@ -58,8 +59,10 @@ namespace Briarkin
         public static DamageDef Bri_WaterExplosion;
         [DefAlias("Bri_Entwined") ] public static HediffDef Bri_EntwineHediff;
         
+        public static ThoughtDef Pretty;
         public static ThoughtDef Bri_SoakingWetWeather;
         public static ThingDef Bri_WaterBed;
         public static ThingDef Bri_Plant_CoilingVine;
+        public static GeneDef Bri_UnnaturalBeauty;
     }
 }

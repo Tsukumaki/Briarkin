@@ -261,14 +261,24 @@ namespace Briarkin
             {
                 Log($"Lovin' occurred: {pawnA.LabelShort} (Parasite) attempting to form parasitic bond with {pawnB.LabelShort} (Host).");
                 TryFormParasiticBond(pawnA, pawnB);
+                TryGainPsyfocus(pawnA);
             }
             if (pawnB.HasGene(DefsOf.Bri_ParasiticBond))
             {
                 Log($"Lovin' occurred: {pawnB.LabelShort} (Parasite) attempting to form parasitic bond with {pawnA.LabelShort} (Host).");
                 TryFormParasiticBond(pawnB, pawnA);
+                TryGainPsyfocus(pawnB);
             }
             pawnA.GetAddictionHediff()?.NotifyInteraction(lovin: true);
             pawnB.GetAddictionHediff()?.NotifyInteraction(lovin: true);
+        }
+
+        private static void TryGainPsyfocus(Pawn pawn)
+        {
+            if (ModsConfig.RoyaltyActive && pawn.HasPsylink)
+            {
+                pawn.psychicEntropy?.OffsetPsyfocusDirectly(0.1f);
+            }
         }
     }
 }

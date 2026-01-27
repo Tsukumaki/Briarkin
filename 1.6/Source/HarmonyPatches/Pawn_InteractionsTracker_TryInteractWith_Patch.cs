@@ -11,7 +11,7 @@ namespace Briarkin
         {
             if (!__result) return;
             Pawn initiator = __instance.pawn;
-            if (intDef == InteractionDefOf.Chitchat || intDef == InteractionDefOf.DeepTalk)
+            if (intDef == InteractionDefOf.Chitchat || intDef == InteractionDefOf.DeepTalk || intDef == InteractionDefOf.BuildRapport)
             {
                 ApplyAddiction(initiator, recipient, false);
                 ApplyAddiction(recipient, initiator, false);

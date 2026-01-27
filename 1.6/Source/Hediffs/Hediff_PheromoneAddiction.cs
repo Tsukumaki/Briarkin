@@ -73,28 +73,20 @@ namespace Briarkin
             base.Tick();
             if (!IsPermanent)
             {
-                var severityPerDay = 0.05f;
+                var severityPerDayHuman = 0.01f;
+                var severityPerDayAnimal = 0.25f;
                 var interval = 600;
                 if (pawn.IsHashIntervalTick(interval))
                 {
-                    var severityChange = severityPerDay * (interval / GenDate.TicksPerDay);
                     if (pawn.RaceProps.Humanlike)
                     {
-                        float oldSeverity = Severity;
+                        var severityChange = severityPerDayHuman * (interval / (float)GenDate.TicksPerDay);
                         Severity = Mathf.Max(0f, Severity - severityChange);
-                        if (Severity != oldSeverity)
-                        {
-                            Utils.Log($"Pheromone addiction severity decreased for {pawn.LabelShort}. New severity: {Severity}");
-                        }
                     }
                     else
                     {
-                        float oldSeverity = Severity;
+                        var severityChange = severityPerDayAnimal * (interval / (float)GenDate.TicksPerDay);
                         Severity += GetRainAdjustedSeverity(severityChange);
-                        if (Severity != oldSeverity)
-                        {
-                            Utils.Log($"Pheromone addiction severity increased for {pawn.LabelShort}. New severity: {Severity}");
-                        }
                     }
                 }
             }
@@ -114,7 +106,7 @@ namespace Briarkin
         public void NotifyInteraction(bool lovin = false)
         {
             lastChatTick = Find.TickManager.TicksGame;
-            float baseIncrease = lovin ? 0.15f : 0.05f;
+            float baseIncrease = lovin ? 0.03f : 0.01f;
             Severity = Mathf.Min(1f, Severity + GetRainAdjustedSeverity(baseIncrease));
             Utils.Log($"Pheromone addiction severity increased for {pawn.LabelShort}. New severity: {Severity}");
         }

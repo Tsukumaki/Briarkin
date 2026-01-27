@@ -15,9 +15,9 @@
 
 But of course, good times never last forever.
 
-The whole event is still foggy in your mind, groups of people encircling your mansion. Setting the place on fire. The gifts, the comforts, the people. You've lost everything to these assailants. Everything but two lives, your own, and that of your most loyal thrall. For the first time in a long while, you feel like you're going to do something yourself.</description>
+The whole event is still foggy in your mind, groups of people encircling your mansion. Setting the place on fire. The gifts, the comforts, the people. You've lost everything to these assailants. Everything but two lives, your own, and that of your most loyal thrall. You're not mad, of course not, you knew that the jealousy of the weak always sours your beauty.</description>
     <scenario>
-      <summary>A former socialite and her loyal thrall, starting over from nothing.</summary>
+      <summary>A former socialite and her loyal paramour, starting over from nothing.</summary>
       <playerFaction>
         <def>PlayerFaction</def>
         <factionDef>PlayerColony</factionDef>
@@ -81,7 +81,7 @@ The whole event is still foggy in your mind, groups of people encircling your ma
         </li>
         <li Class="ScenPart_GameStartDialog">
           <def>GameStartDialog</def>
-          <text>The landing was rougher than you expected. When your pod open you are surrounded by a new world. This is familiar to you, very familiar. You wonder if it will go the same way again. Threats of death become begs for attention, anger becomes joy. Disappointment becomes fear, it's always like that isn't it? Everything is temporary, their worship for you is eternal. But fire, fire will only ever stay enemy.</text>
+          <text>The landing was rougher than you expected. When your pod open you are surrounded by a new world. This is familiar to you, very familiar. You wonder if it will go the same way again. You know their death threats are just begging for your attention, you'll sow your garden, and they will end up where they always do; under your heel.</text>
           <closeSound>GameStartSting</closeSound>
         </li>
       </parts>

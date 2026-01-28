@@ -206,23 +206,12 @@
     <description>Carriers of this gene have briars entwined within their hair.</description>
     <iconPath>Briarkin/UI/Genes/BriarHair</iconPath>
     <displayCategory>Cosmetic</displayCategory>
-    <renderNodeProperties>
-      <li>
-        <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
-        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
-        <texPath>Briarkin/Hair/BriarHair</texPath>
-        <colorType>Hair</colorType>
-        <narrowCrownHorizontalOffset>0.03</narrowCrownHorizontalOffset>
-        <parentTagDef>Head</parentTagDef>
-        <useSkinShader>false</useSkinShader>
-        <rotDrawMode>Fresh</rotDrawMode>
-        <drawData>
-          <defaultData>
-            <layer>70</layer>
-          </defaultData>
-        </drawData>
-      </li>
-    </renderNodeProperties>
+    <hairTagFilter>
+      <whitelist>true</whitelist>
+      <tags>
+        <li>Bri_BriarHair</li>
+      </tags>
+    </hairTagFilter>
   </GeneDef>
 
   <GeneDef ParentName="Bri_GeneSkinColorBase">
@@ -231,24 +220,30 @@
     <description>Carriers of this gene have briars entwining their bodies.</description>
     <iconPath>Briarkin/UI/Genes/BriarSkin</iconPath>
     <displayCategory>Cosmetic</displayCategory>
-    <skinColorBase>(0.7, 0.9, 0.7)</skinColorBase>
-    <skinColorOverride>(0.7, 0.9, 0.7)</skinColorOverride>
+    <fur>Bri_BriarSkin</fur>
     <renderNodeProperties>
       <li>
-        <nodeClass>PawnRenderNode_Body</nodeClass>
-        <workerClass>PawnRenderNodeWorker_Body</workerClass>
-        <texPath>Briarkin/Body/BriarSkin/Naked</texPath>
-        <drawSize>1.0</drawSize>
-        <colorType>Skin</colorType>
+        <debugLabel>Fur</debugLabel>
+        <nodeClass>PawnRenderNode_Fur</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Fur</workerClass>
+        <baseLayer>5</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <colorType>Hair</colorType>
         <parentTagDef>Body</parentTagDef>
-        <drawData>
-          <defaultData>
-            <layer>0</layer>
-          </defaultData>
-        </drawData>
       </li>
     </renderNodeProperties>
   </GeneDef>
+
+  <FurDef>
+    <defName>Bri_BriarSkin</defName>
+    <noGraphic>true</noGraphic>
+    <bodyTypeGraphicPaths>
+      <Male>Things/Pawn/Humanlike/Bodies/FurCovered_Male</Male>
+      <Female>Briarkin/Body/BriarSkin/Briarkin_Female</Female>
+      <Child>Things/Pawn/Humanlike/Bodies/Naked_FurChild</Child>
+      <Baby>Things/Pawn/Humanlike/Bodies/Naked_FurChild</Baby>
+    </bodyTypeGraphicPaths>
+  </FurDef>
 
   <GeneDef>
     <defName>Bri_Unmotivated</defName>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
   <GeneDef ParentName="GeneBeautyBase">
@@ -88,7 +88,6 @@
       <Plants>4</Plants>
     </aptitudes>
   </GeneDef>
-
 
   <GeneDef>
     <defName>Bri_PheromoneSecretion</defName>
@@ -221,27 +220,32 @@
     <iconPath>Briarkin/UI/Genes/BriarSkin</iconPath>
     <displayCategory>Cosmetic</displayCategory>
     <fur>Bri_BriarSkin</fur>
+    <bodyType>Standard</bodyType>
+    <skinColorOverride>(184, 201, 140)</skinColorOverride>
     <renderNodeProperties>
       <li>
-        <debugLabel>Fur</debugLabel>
-        <nodeClass>PawnRenderNode_Fur</nodeClass>
+        <debugLabel>Briar Skin</debugLabel>
+        <nodeClass>Briarkin.PawnRenderNode_BriarSkin</nodeClass>
         <workerClass>PawnRenderNodeWorker_Fur</workerClass>
         <baseLayer>5</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
-        <colorType>Hair</colorType>
         <parentTagDef>Body</parentTagDef>
       </li>
     </renderNodeProperties>
+    <exclusionTags>
+      <li>SkinColorOverride</li>
+      <li>Fur</li>
+    </exclusionTags>
   </GeneDef>
 
   <FurDef>
     <defName>Bri_BriarSkin</defName>
     <noGraphic>true</noGraphic>
     <bodyTypeGraphicPaths>
-      <Male>Things/Pawn/Humanlike/Bodies/FurCovered_Male</Male>
+      <Male>Briarkin/Body/BriarSkin/Briarkin_Male</Male>
       <Female>Briarkin/Body/BriarSkin/Briarkin_Female</Female>
-      <Child>Things/Pawn/Humanlike/Bodies/Naked_FurChild</Child>
-      <Baby>Things/Pawn/Humanlike/Bodies/Naked_FurChild</Baby>
+      <Child>Things/Pawn/Humanlike/Bodies/Naked_Child</Child>
+      <Baby>Things/Pawn/Humanlike/Bodies/Naked_Child</Baby>      <!-- Always covered by swaddled graphic -->
     </bodyTypeGraphicPaths>
   </FurDef>
 

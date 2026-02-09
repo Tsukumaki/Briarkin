@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -26,7 +27,7 @@ namespace Briarkin
                 return baseTip;
             }
         }
-        
+
         public override float Severity
         {
             get => base.Severity;
@@ -66,7 +67,6 @@ namespace Briarkin
             Scribe_References.Look(ref master, "master");
             Scribe_Values.Look(ref lastChatTick, "lastChatTick", -9999);
         }
-
 
         public override void Tick()
         {
@@ -110,7 +110,6 @@ namespace Briarkin
             Severity = Mathf.Min(1f, Severity + GetRainAdjustedSeverity(baseIncrease));
             Utils.Log($"Pheromone addiction severity increased for {pawn.LabelShort}. New severity: {Severity}");
         }
-
 
         public override void OnStageIndexChanged(int stageIndex)
         {
@@ -159,6 +158,29 @@ namespace Briarkin
         public override bool TryMergeWith(Hediff other)
         {
             return false;
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (var gizmo in base.GetGizmos())
+            {
+                yield return gizmo;
+            }
+            if (IsThrall && master != null)
+            {
+                var gene = master.genes?.GetGene(DefsOf.Bri_PheromoneSecretion) as Gene_PheromoneSecretion;
+                if (gene != null)
+                {
+                    for (int i = 0; i < gene.ControlGroups.Count; i++)
+                    {
+                        if (gene.ControlGroups[i].thralls.Contains(pawn))
+                        {
+                            yield return new Gizmo_PheromoneGroup(gene.ControlGroups[i]);
+                            break;
+                        }
+                    }
+                }
+            }
         }
     }
 }

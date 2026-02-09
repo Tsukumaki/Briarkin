@@ -80,10 +80,10 @@
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene are capable of seeding plants by tearing off small pieces of their own body and planting it in the ground. A wide variety of plants can be created this way, all of them unnatural.</description>
     <iconPath>Briarkin/UI/Genes/GreenThumb</iconPath>
-    <displayCategory>Archite</displayCategory>
+    <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>500</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>
-    <biostatArc>1</biostatArc>
+	<biostatMet>-2</biostatMet>
     <aptitudes>
       <Plants>4</Plants>
     </aptitudes>
@@ -96,7 +96,7 @@
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene can grow plant cells inside of their own body, dedicated to the production of a unique pheromone that renders any who inhale it deeply addicted to them.</description>
     <iconPath>Briarkin/UI/Genes/PheromoneSecretion</iconPath>
-    <displayCategory>Miscellaneous</displayCategory>
+    <displayCategory>Ability</displayCategory>
     <displayOrderInCategory>60</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
     <biostatMet>-4</biostatMet>
@@ -111,11 +111,10 @@
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene gain the ability to "inject" plant life directly in other living beings' bodies. This allows them to halt other's movements completely for a short time, or to integrate nature directly in their nervous systems.</description>
     <iconPath>Briarkin/UI/Genes/BriarsGrip</iconPath>
-    <displayCategory>Archite</displayCategory>
+    <displayCategory>Ability</displayCategory>
     <displayOrderInCategory>700</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
-    <biostatMet>-2</biostatMet>
-    <biostatArc>1</biostatArc>
+    <biostatMet>-3</biostatMet>
     <abilities>
       <li>Bri_Entwine</li>
     </abilities>
@@ -127,11 +126,10 @@
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene can use their own body mass to create impossible flora. A wide variety of plants can be created this way, all of them unnatural. The carrier does not survive this process and is fully transformed into the newly created plant.</description>
     <iconPath>Briarkin/UI/Genes/Seedling</iconPath>
-    <displayCategory>Archite</displayCategory>
+    <displayCategory>Ability</displayCategory>
     <displayOrderInCategory>800</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
     <biostatMet>-4</biostatMet>
-    <biostatArc>1</biostatArc>
     <abilities>
       <li>Bri_Transform</li>
     </abilities>
@@ -143,11 +141,10 @@
     <prerequisite>Bri_Photogenic</prerequisite>
     <description>Carriers of this gene generate very thin thorns right beneath their skin. They can be expelled at any time to deal large amounts of damage to anyone nearby and cause them to bleed profusely. The carrier does not survive this process, shedding their skin and flesh entirely and leaving only a skeleton behind.</description>
     <iconPath>Briarkin/UI/Genes/Shatterspleen</iconPath>
-    <displayCategory>Archite</displayCategory>
+    <displayCategory>Ability</displayCategory>
     <displayOrderInCategory>900</displayOrderInCategory>
     <biostatCpx>4</biostatCpx>
     <biostatMet>-5</biostatMet>
-    <biostatArc>1</biostatArc>
     <abilities>
       <li>Bri_Shatterspleen</li>
     </abilities>

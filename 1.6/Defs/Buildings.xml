@@ -217,7 +217,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>Bri_BriarBulb</defName>
     <label>briar bulb</label>
-    <description>A strange bulb that will birth a new Briarkin after 5 days.</description>
+    <description>A thorn covered bulb which seems to emanate an aura of comtempt. It beats rythmically like a heart, and under the sunlight one might even catch a glimpse of a human body swiming peacefully inside. In 5 days, a Briarkin will be born from the bulb. Briarkin are sterile, and thus this is their only means of reproduction. To this day, it is not known if the newly born Briarkin has the mind of the person that created them, or simply inherits their memories.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>Briarkin/Building/BriarBulb</texPath>
@@ -245,12 +245,12 @@
   <ThingDef ParentName="BuildingBase">
     <defName>Bri_RainCaller</defName>
     <label>rain caller</label>
-    <description>A 2x2 bulb that, when destroyed, triggers torrential rain.</description>
+    <description>A gnarled and ominous tree that still has the face of the person that created it. It cradles and large bubble of extremely condensed rainwater. If it ever loses its grip by being destroyed, the water will flow upwards, and torrential rain will follow soon after. Forests of these trees are common where Briarkin reside, as they order one thrall after another to sacrifice themselves for more water.</description>
     <thingClass>Briarkin.Building_RainCaller</thingClass>
     <graphicData>
       <texPath>Briarkin/Building/RainCaller</texPath>
       <graphicClass>Graphic_Random</graphicClass>
-      <drawSize>(2,2)</drawSize>
+      <drawSize>(4,4)</drawSize>
     </graphicData>
     <building>
       <paintable>false</paintable>

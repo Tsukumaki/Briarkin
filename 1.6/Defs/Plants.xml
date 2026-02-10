@@ -58,7 +58,7 @@
       <texPath>Briarkin/Plant/Amrita</texPath>
     </graphicData>
     <plant>
-      <growDays>40</growDays>
+      <growDays>70</growDays>
       <harvestTag>Standard</harvestTag>
       <harvestedThingDef>Bri_Amrita</harvestedThingDef>
       <harvestYield>1</harvestYield>

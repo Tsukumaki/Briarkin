@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -10,7 +8,6 @@ namespace Briarkin
     public class LordJob_SacredTreeWorship : LordJob
     {
         private Thing sacredTree;
-
 
         public LordJob_SacredTreeWorship()
         {
@@ -24,16 +21,16 @@ namespace Briarkin
         public override StateGraph CreateGraph()
         {
             StateGraph stateGraph = new StateGraph();
-            
+
             LordToil_Travel lordToil_Travel = new LordToil_Travel(sacredTree.InteractionCell);
             stateGraph.AddToil(lordToil_Travel);
-            
+
             LordToil_SacredTreeWorship lordToil_SacredTreeWorship = new LordToil_SacredTreeWorship(sacredTree);
             stateGraph.AddToil(lordToil_SacredTreeWorship);
-            
+
             LordToil_ExitMap lordToil_ExitMap = new LordToil_ExitMap();
             stateGraph.AddToil(lordToil_ExitMap);
-            
+
             LordToil_AssaultColony lordToil_Assault = new LordToil_AssaultColony();
             stateGraph.AddToil(lordToil_Assault);
 
@@ -61,7 +58,7 @@ namespace Briarkin
             transitionTravelToHostile.AddTrigger(new Trigger_Custom((TriggerSignal sig) => sacredTree == null || sacredTree.Destroyed));
             transitionTravelToHostile.AddPostAction(new TransitionAction_EndAllJobs());
             stateGraph.AddTransition(transitionTravelToHostile);
-            
+
             return stateGraph;
         }
 

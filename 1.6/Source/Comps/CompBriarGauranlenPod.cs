@@ -19,14 +19,12 @@ namespace Briarkin
             IntVec3 loc = parent.Position;
             parent.Destroy();
 
-            Thing tree = GenSpawn.Spawn(ThingDefOf.Plant_TreeGauranlen, loc, map);
+            Thing blossom = GenSpawn.Spawn(DefsOf.Bri_GauranlenBlossom, loc, map);
 
             if (parasite != null && !parasite.Dead)
             {
-                var conn = tree.TryGetComp<CompTreeConnection>();
+                var conn = blossom.TryGetComp<CompTreeConnection>();
                 conn.ConnectToPawn(parasite, 1.0f);
-                conn.ConnectionStrength = 1.0f;
-                conn.DesiredConnectionStrength = 1.0f;
             }
         }
 

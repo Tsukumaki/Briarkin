@@ -1,8 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace Briarkin
@@ -68,14 +66,14 @@ namespace Briarkin
                     {
                         IntVec3 corner = thisPlant.Position - new IntVec3(dx, 0, dz);
                         CellRect rect = new CellRect(corner.x, corner.z, sideLength, sideLength);
-                        
+
                         var potentialGroup = new List<Plant>();
                         bool fit = true;
 
                         foreach (IntVec3 cell in rect)
                         {
                             if (!cell.InBounds(parent.Map)) { fit = false; break; }
-                            
+
                             Plant p = cell.GetPlant(parent.Map);
                             if (p != null && p.def == parent.def && p.Growth >= TransformationGrowthThreshold)
                             {
@@ -87,7 +85,7 @@ namespace Briarkin
                         {
                             return potentialGroup;
                         }
-                        
+
                         if (fit && potentialGroup.Count >= requiredCount - 1 && potentialGroup.Contains(thisPlant))
                         {
                              return potentialGroup;
@@ -210,7 +208,7 @@ namespace Briarkin
                 {
                     var cand = candidates[i];
                     IntVec3 interactCell = ThingUtility.InteractionCellWhenAt(def, cand.Position, cand.Rotation, map);
-                    
+
                     if (!interactCell.InBounds(map) || !interactCell.Standable(map))
                     {
                         candidates.RemoveAt(i);
@@ -250,9 +248,9 @@ namespace Briarkin
 
                 CellRect rect = GenAdj.OccupiedRect(cand.Position, cand.Rotation, def.size);
                 int freeCells = 0;
-                
+
                 IEnumerable<IntVec3> frontEdge = GetEdgeCells(rect, cand.Rotation);
-                
+
                 foreach (var cell in frontEdge)
                 {
                     IntVec3 frontCell = cell + cand.Rotation.FacingCell;

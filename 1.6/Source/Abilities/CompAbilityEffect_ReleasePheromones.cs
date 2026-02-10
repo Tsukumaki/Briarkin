@@ -1,4 +1,3 @@
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -52,23 +51,23 @@ namespace Briarkin
                 if (thing is Pawn pawn && pawn != caster && !pawn.HasGene(DefsOf.Bri_Photogenic))
                 {
                     Utils.Log($"Applying pheromone addiction to {pawn.LabelShort} from {caster.LabelShort}.");
-                    
+
                     if (pawn.HasPermanentPheromoneAddiction())
                     {
                         Utils.Log($"{pawn.LabelShort} already has a permanent pheromone addiction. Skipping.");
                         continue;
                     }
-                    
+
                     if (pawn.IsPheromoneAddictedTo(caster))
                     {
                         Utils.Log($"{pawn.LabelShort} is already addicted to {caster.LabelShort}. Skipping.");
                         continue;
                     }
-                    
+
                     Hediff_PheromoneAddiction addiction = (Hediff_PheromoneAddiction)HediffMaker.MakeHediff(DefsOf.Bri_PheromoneAddiction, pawn);
                     addiction.master = caster;
                     pawn.health.AddHediff(addiction);
-                    
+
                     if (pawn.Faction != null && pawn.Faction != caster.Faction)
                     {
                         int opinionOffset = -30;

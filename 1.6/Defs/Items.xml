@@ -12,6 +12,8 @@
     </statBases>
     <stackLimit>25</stackLimit>
     <ingestible>
+      <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+      <defaultNumToIngestAtOnce>1</defaultNumToIngestAtOnce>
       <preferability>NeverForNutrition</preferability>
       <foodType>Processed</foodType>
       <baseIngestTicks>100</baseIngestTicks>
@@ -36,16 +38,23 @@
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>
-      <DeteriorationRate>2.0</DeteriorationRate>
+      <DeteriorationRate>2</DeteriorationRate>
     </statBases>
     <ingestible>
-      <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
+      <chairSearchRadius>0</chairSearchRadius>
+      <drugCategory>Medical</drugCategory>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <preferability>NeverForNutrition</preferability>
       <outcomeDoers>
         <li Class="Briarkin.IngestionOutcomeDoer_Amrita" />
       </outcomeDoers>
     </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1000</listOrder>
+      </li>
+    </comps>
   </ThingDef>
-
 
   <ThingDef ParentName="Bri_MedicineBase">
     <defName>Bri_SeedOfYouth</defName>

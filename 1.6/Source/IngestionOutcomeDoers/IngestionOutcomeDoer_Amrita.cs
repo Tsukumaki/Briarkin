@@ -1,7 +1,4 @@
-using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace Briarkin
@@ -10,23 +7,21 @@ namespace Briarkin
     {
         public override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
         {
-            var injuries = GetInjuries(pawn);
-            float healingLeft = 10f;
-            int attempts = 0;
-            while (healingLeft > 0f && injuries.Any() && attempts < 100)
+            var exhaustion = pawn.health.hediffSet.GetFirstHediffOfDef(DefsOf.Bri_ArchiteExhaustion);
+            if (exhaustion != null)
             {
-                attempts++;
-                var injury = injuries.RandomElement();
-                float healAmount = Mathf.Min(healingLeft, injury.Severity);
-                injury.Heal(healAmount);
-                healingLeft -= healAmount;
-                injuries = GetInjuries(pawn);
+                pawn.health.RemoveHediff(exhaustion);
             }
-        }
 
-        private static List<Hediff_Injury> GetInjuries(Pawn pawn)
-        {
-            return pawn.health.hediffSet.hediffs.OfType<Hediff_Injury>().Where(h => h.Severity > 0).ToList();
+            var existing = pawn.health.hediffSet.GetFirstHediffOfDef(DefsOf.Bri_Hearthbloom);
+            if (existing != null)
+            {
+                existing.Severity = 1f;
+            }
+            else
+            {
+                pawn.health.AddHediff(DefsOf.Bri_Hearthbloom);
+            }
         }
     }
 }

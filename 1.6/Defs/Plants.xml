@@ -34,7 +34,7 @@
     </graphicData>
     <plant>
       <growDays>6</growDays>
-      <visualSizeRange>0.3~1.0</visualSizeRange>
+      <visualSizeRange>0.3~1</visualSizeRange>
     </plant>
     <comps>
       <li Class="Briarkin.CompProperties_PlantTransformer">
@@ -62,7 +62,7 @@
       <harvestTag>Standard</harvestTag>
       <harvestedThingDef>Bri_Amrita</harvestedThingDef>
       <harvestYield>1</harvestYield>
-      <visualSizeRange>0.3~1.0</visualSizeRange>
+      <visualSizeRange>0.3~1</visualSizeRange>
       <neverBlightable>true</neverBlightable>
     </plant>
   </ThingDef>
@@ -80,7 +80,7 @@
     </graphicData>
     <plant>
       <growDays>6</growDays>
-      <visualSizeRange>0.3~1.0</visualSizeRange>
+      <visualSizeRange>0.3~1</visualSizeRange>
     </plant>
     <comps>
       <li Class="Briarkin.CompProperties_PlantTransformer">
@@ -102,7 +102,7 @@
     </graphicData>
     <plant>
       <growDays>6</growDays>
-      <visualSizeRange>0.3~1.0</visualSizeRange>
+      <visualSizeRange>0.3~1</visualSizeRange>
     </plant>
     <comps>
       <li Class="Briarkin.CompProperties_PlantTransformer">
@@ -126,7 +126,7 @@
     </graphicData>
     <plant>
       <growDays>12</growDays>
-      <visualSizeRange>0.3~1.0</visualSizeRange>
+      <visualSizeRange>0.3~1</visualSizeRange>
       <blockAdjacentSow>true</blockAdjacentSow>
     </plant>
     <comps>
@@ -150,7 +150,7 @@
     </graphicData>
     <plant>
       <growDays>6</growDays>
-      <visualSizeRange>0.3~1.0</visualSizeRange>
+      <visualSizeRange>0.3~1</visualSizeRange>
     </plant>
     <comps>
       <li Class="Briarkin.CompProperties_PlantTransformer">
@@ -186,6 +186,115 @@
     <comps>
       <li Class="Briarkin.CompProperties_GauranlenPod">
       </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TreeBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Bri_GauranlenBlossom</defName>
+    <label>gauranlen blossom</label>
+    <description>A blossomed variant of Gauranlen. It maintains 4 dryads automatically.</description>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <notifyMapRemoved>true</notifyMapRemoved>
+    <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+    <graphicData>
+      <texPath>Things/Plant/GauranlenTree</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <shadowData>
+        <volume>(0.21, 0.6, 0.21)</volume>
+      </shadowData>
+    </graphicData>
+    <minifiedDef IsNull="True" />
+    <statBases>
+      <Beauty>6</Beauty>
+      <BeautyOutdoors>6</BeautyOutdoors>
+      <Flammability>1</Flammability>
+      <MaxHitPoints>300</MaxHitPoints>
+    </statBases>
+    <ingestible />
+    <plant>
+      <growDays>10</growDays>
+      <visualSizeRange>1.5~2.1</visualSizeRange>
+      <sowMinSkill>0</sowMinSkill>
+      <sowTags Inherit="False" />
+      <lifespanDaysPerGrowDays>0</lifespanDaysPerGrowDays>
+      <fertilityMin>0.08</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
+      <wildClusterWeight>0</wildClusterWeight>
+      <sowWork>400</sowWork>
+      <harvestYield>35</harvestYield>
+      <treeCategory>Super</treeCategory>
+      <dieIfNoSunlight>false</dieIfNoSunlight>
+      <growMinGlow>0</growMinGlow>
+      <sowResearchPrerequisites Inherit="False" />
+      <dieFromToxicFallout>False</dieFromToxicFallout>
+      <showGrowthInInspectPane>false</showGrowthInInspectPane>
+      <minSpacingBetweenSamePlant>4.9</minSpacingBetweenSamePlant>
+      <warnIfMarkedForCut>true</warnIfMarkedForCut>
+      <choppedThingDef>ChoppedStump_Gauranlen</choppedThingDef>
+      <smashedThingDef>SmashedStump_Gauranlen</smashedThingDef>
+      <immatureGraphicPath>Things/Plant/GauranlenTree_Immature</immatureGraphicPath>
+      <snowOverlayGraphicPath>Things/Plant/GauranlenTree_Snowy</snowOverlayGraphicPath>
+      <immatureSnowOverlayGraphicPath>Things/Plant/GauranlenTree_ImmatureSnowy</immatureSnowOverlayGraphicPath>
+    </plant>
+    <comps>
+      <li Class="CompProperties_SpawnSubplant">
+        <compClass>CompSpawnSubplantDuration</compClass>
+        <subplant>Plant_MossGauranlen</subplant>
+        <maxRadius>7.9</maxRadius>
+        <subplantSpawnDays>1</subplantSpawnDays>
+        <minGrowthForSpawn>0.6</minGrowthForSpawn>
+        <initialGrowthRange>0.2~0.8</initialGrowthRange>
+        <canSpawnOverPlayerSownPlants>false</canSpawnOverPlayerSownPlants>
+        <plantsToNotOverwrite>
+          <li>Plant_PodGauranlen</li>
+          <li MayRequire="Ludeon.RimWorld.Royalty">Plant_GrassAnima</li>
+          <li MayRequire="Ludeon.RimWorld.Royalty">Plant_TreeAnima</li>
+        </plantsToNotOverwrite>
+      </li>
+      <li Class="CompProperties_SelfhealHitpoints">
+        <ticksPerHeal>2000</ticksPerHeal>
+      </li>
+      <li Class="CompProperties_PlantPreventCutting" />
+      <li Class="CompProperties_TreeConnection">
+        <pawnKind>Dryad_Basic</pawnKind>
+        <spawnDays>8</spawnDays>
+        <initialConnectionStrengthRange>0.8~1</initialConnectionStrengthRange>
+        <connectionStrengthLossPerDryadDeath>0.1</connectionStrengthLossPerDryadDeath>
+        <connectionStrengthGainPerHourPruningBase>0.01</connectionStrengthGainPerHourPruningBase>
+        <spawningPodOffset>(-0.15, 0, -0.55)</spawningPodOffset>
+        <spawningPodSizeRange>0.4~0.65</spawningPodSizeRange>
+        <maxDryadsWild>4</maxDryadsWild>
+        <maxDryadsPerConnectionStrengthCurve>
+          <points>
+            <li>(0, 4)</li>
+            <li>(0.75, 4)</li>
+            <li>(1, 4)</li>
+          </points>
+        </maxDryadsPerConnectionStrengthCurve>
+        <connectionLossPerLevelCurve>
+          <points>
+            <li>(0, 0)</li>
+            <li>(0.001, 0.02)</li>
+            <li>(0.33, 0.04)</li>
+            <li>(0.66, 0.06)</li>
+          </points>
+        </connectionLossPerLevelCurve>
+        <connectionLossDailyPerBuildingDistanceCurve>
+          <points>
+            <li>(0,0.07)</li>
+            <li>(7.9,0.01)</li>
+          </points>
+        </connectionLossDailyPerBuildingDistanceCurve>
+        <connectionStrengthGainPerPlantSkill>
+          <points>
+            <li>(0, 0.8)</li>
+            <li>(8, 1)</li>
+            <li>(20, 1.2)</li>
+          </points>
+        </connectionStrengthGainPerPlantSkill>
+      </li>
+      <li Class="Briarkin.CompProperties_GauranlenBlossom" />
     </comps>
   </ThingDef>
 

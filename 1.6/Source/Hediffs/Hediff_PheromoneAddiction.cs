@@ -94,6 +94,11 @@ namespace Briarkin
             {
                 Severity = Mathf.Max(1f, Severity);
             }
+            if (pawn.IsHashIntervalTick(60) && Severity >= 0.4f && Severity <= 0.99f && Rand.MTBEventOccurs(3f, 60000f, 60f))
+            {
+                var result = pawn.mindState.mentalStateHandler.TryStartMentalState(DefsOf.Bri_DistractedWander, forced: true, forceWake: true, otherPawn: master);
+                Utils.Log("Trying to give distracted wander to " + pawn + " result = " + result);
+            }
         }
 
         private bool ShouldJoinColony()

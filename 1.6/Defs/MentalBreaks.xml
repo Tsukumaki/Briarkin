@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <MentalStateDef ParentName="BaseMentalState">
+    <defName>Bri_DistractedWander</defName>
+    <stateClass>Briarkin.MentalState_DistractedWander</stateClass>
+    <category>Misc</category>
+    <minTicksBeforeRecovery>120000</minTicksBeforeRecovery>
+    <maxTicksBeforeRecovery>120000</maxTicksBeforeRecovery>
+    <recoverFromSleep>false</recoverFromSleep>
+    <recoverFromCollapsingExhausted>false</recoverFromCollapsingExhausted>
+    <recoverFromDowned>false</recoverFromDowned>
+    <baseInspectLine>Following an obsession</baseInspectLine>
+  </MentalStateDef>
+
+</Defs>

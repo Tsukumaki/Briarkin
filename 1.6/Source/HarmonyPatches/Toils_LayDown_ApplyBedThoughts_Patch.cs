@@ -11,7 +11,7 @@ namespace Briarkin
         {
             if (bed?.def == DefsOf.Bri_WaterBed)
             {
-                actor.needs.mood.thoughts.memories.RemoveMemoriesOfDef(ThoughtDefOf.SleptOnGround);
+                actor.needs?.mood?.thoughts?.memories?.RemoveMemoriesOfDef(ThoughtDefOf.SleptOnGround);
             }
         }
     }

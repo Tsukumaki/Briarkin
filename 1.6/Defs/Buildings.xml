@@ -59,6 +59,7 @@
     <building>
       <bed_humanlike>true</bed_humanlike>
       <bed_healPerDay>4</bed_healPerDay>
+      <bed_showSleeperBody>true</bed_showSleeperBody>
       <paintable>false</paintable>
       <neverBuildable>true</neverBuildable>
       <artificialForMeditationPurposes>false</artificialForMeditationPurposes>

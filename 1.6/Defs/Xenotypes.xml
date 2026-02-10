@@ -41,7 +41,7 @@
     <description>A being completely remade by archite-infused flora. They have lost their sense of self and exist only as a husk, capable of seeding unnatural plants or ending their own life in a burst of thorns. An Entwined keeps the skills they had previously, but they can no longer learn or forget - they are nothing but a memory.</description>
     <descriptionShort>A hollowed-out shell of a person, animated by archite plants.</descriptionShort>
     <iconPath>Briarkin/UI/Xenotypes/EntwinedThrall</iconPath>
-    <inheritable>false</inheritable>
+    <inheritable>true</inheritable>
     <genes>
       <li>Bri_Photogenic</li>
       <li>Bri_Entwined</li>

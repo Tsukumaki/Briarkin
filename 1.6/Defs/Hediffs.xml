@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
   <HediffDef Name="Bri_HediffBase" Abstract="True">
     <hediffClass>HediffWithComps</hediffClass>
@@ -23,7 +23,7 @@
     </comps>
     <stages>
       <li>
-        <totalBleedFactor>3.0</totalBleedFactor>
+        <totalBleedFactor>3</totalBleedFactor>
       </li>
     </stages>
   </HediffDef>
@@ -54,7 +54,7 @@
         <severityPerDay>0.01</severityPerDay>
       </li>
     </comps>
-    <maxSeverity>1.0</maxSeverity>
+    <maxSeverity>1</maxSeverity>
     <initialSeverity>0.01</initialSeverity>
   </HediffDef>
 
@@ -103,7 +103,7 @@
     <description>This person has inhaled the pheromones of a photogenic individual and is now deeply addicted to them.</description>
     <hediffClass>Briarkin.Hediff_PheromoneAddiction</hediffClass>
     <defaultLabelColor>(1.0, 0.5, 0.8)</defaultLabelColor>
-    <maxSeverity>1.0</maxSeverity>
+    <maxSeverity>1</maxSeverity>
     <initialSeverity>0.01</initialSeverity>
     <stages>
       <li>
@@ -117,6 +117,43 @@
       <li>
         <label>stage 3</label>
         <minSeverity>0.8</minSeverity>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="Bri_HediffBase">
+    <defName>Bri_Hearthbloom</defName>
+    <label>hearthbloom</label>
+    <description>Archites are closing wounds. Using Amrita again refreshes this. When it ends, exhaustion sets in.</description>
+    <hediffClass>Briarkin.Hediff_Hearthbloom</hediffClass>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>62500</disappearsAfterTicks>
+        <showRemainingTime>True</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <regeneration>25</regeneration>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="Bri_HediffBadBase">
+    <defName>Bri_ArchiteExhaustion</defName>
+    <label>archite exhaustion</label>
+    <description>Extreme exhaustion following archite regeneration.</description>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>62500</disappearsAfterTicks>
+        <showRemainingTime>True</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <RestFallRateFactor>2</RestFallRateFactor>
+        </statOffsets>
       </li>
     </stages>
   </HediffDef>

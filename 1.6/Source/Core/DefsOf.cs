@@ -54,11 +54,17 @@ namespace Briarkin
         public static PawnKindDef Mercenary_Elite;
         public static WeatherDef Rain;
         [MayRequireIdeology] public static ThingDef Bri_GauranlenPod;
+        [MayRequireIdeology] public static GauranlenTreeModeDef Clawer;
         public static HediffDef Bri_ParasiticEvolution;
 
         public static DamageDef Bri_WaterExplosion;
         [DefAlias("Bri_Entwined") ] public static HediffDef Bri_EntwineHediff;
-        
+
+        public static HediffDef Bri_Hearthbloom;
+        public static HediffDef Bri_ArchiteExhaustion;
+        public static MentalStateDef Bri_DistractedWander;
+        public static ThingDef Bri_GauranlenBlossom;
+
         public static ThoughtDef Pretty;
         public static ThoughtDef Bri_SoakingWetWeather;
         public static ThingDef Bri_WaterBed;

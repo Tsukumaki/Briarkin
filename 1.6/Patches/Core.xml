@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Patch>
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
@@ -51,6 +51,21 @@
     <value>
       <li Class="StockGenerator_BuySingleDef">
         <thingDef>Bri_Twinid</thingDef>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThinkTreeDef[defName="MentalStateNonCritical"]/thinkRoot/subNodes</xpath>
+    <value>
+      <li Class="ThinkNode_ConditionalMentalState">
+        <state>Bri_DistractedWander</state>
+        <subNodes>
+          <li Class="Briarkin.JobGiver_FollowMaster" />
+          <li Class="JobGiver_Idle">
+            <ticks>60</ticks>
+          </li>
+        </subNodes>
       </li>
     </value>
   </Operation>

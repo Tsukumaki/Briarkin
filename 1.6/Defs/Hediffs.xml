@@ -124,7 +124,7 @@
   <HediffDef ParentName="Bri_HediffBase">
     <defName>Bri_Hearthbloom</defName>
     <label>hearthbloom</label>
-    <description>Archites are closing wounds. Using Amrita again refreshes this. When it ends, exhaustion sets in.</description>
+    <description>Archites are flowing through this person’s body, closing wounds and healing scars.</description>
     <hediffClass>Briarkin.Hediff_Hearthbloom</hediffClass>
     <comps>
       <li Class="HediffCompProperties_Disappears">
@@ -142,7 +142,7 @@
   <HediffDef ParentName="Bri_HediffBadBase">
     <defName>Bri_ArchiteExhaustion</defName>
     <label>archite exhaustion</label>
-    <description>Extreme exhaustion following archite regeneration.</description>
+    <description>The regenerative archites that were flowing through this person’s body have left their system, which leaves them temporarily very exhausted.</description>
     <comps>
       <li Class="HediffCompProperties_Disappears">
         <disappearsAfterTicks>62500</disappearsAfterTicks>

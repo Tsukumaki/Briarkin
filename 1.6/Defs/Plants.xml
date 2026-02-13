@@ -192,13 +192,13 @@
   <ThingDef ParentName="TreeBase" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>Bri_GauranlenBlossom</defName>
     <label>gauranlen blossom</label>
-    <description>A blossomed variant of Gauranlen. It maintains 4 dryads automatically.</description>
+    <description>Nothing is left of the person that transformed into this plant. The newly formed dryad queen keeps some of the memories of its previous self, but most of its mind is gone. The only thing remaining are its allegiances.</description>
     <tickerType>Normal</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
     <notifyMapRemoved>true</notifyMapRemoved>
     <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
     <graphicData>
-      <texPath>Things/Plant/GauranlenTree</texPath>
+      <texPath>Briarkin/Plant/GauranlenBlossom</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <shadowData>
         <volume>(0.21, 0.6, 0.21)</volume>
@@ -214,7 +214,7 @@
     <ingestible />
     <plant>
       <growDays>10</growDays>
-      <visualSizeRange>1.5~2.1</visualSizeRange>
+      <visualSizeRange>0.5~2.5</visualSizeRange>
       <sowMinSkill>0</sowMinSkill>
       <sowTags Inherit="False" />
       <lifespanDaysPerGrowDays>0</lifespanDaysPerGrowDays>
@@ -233,9 +233,7 @@
       <warnIfMarkedForCut>true</warnIfMarkedForCut>
       <choppedThingDef>ChoppedStump_Gauranlen</choppedThingDef>
       <smashedThingDef>SmashedStump_Gauranlen</smashedThingDef>
-      <immatureGraphicPath>Things/Plant/GauranlenTree_Immature</immatureGraphicPath>
-      <snowOverlayGraphicPath>Things/Plant/GauranlenTree_Snowy</snowOverlayGraphicPath>
-      <immatureSnowOverlayGraphicPath>Things/Plant/GauranlenTree_ImmatureSnowy</immatureSnowOverlayGraphicPath>
+      <immatureGraphicPath>Briarkin/Plant/GauranlenBlossom</immatureGraphicPath>
     </plant>
     <comps>
       <li Class="CompProperties_SpawnSubplant">

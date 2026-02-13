@@ -21,7 +21,7 @@
     <uiIconPath>Briarkin/Building/VineWall_MenuIcon</uiIconPath>
     <statBases>
       <MaxHitPoints>500</MaxHitPoints>
-      <Flammability>1.5</Flammability>
+      <Flammability>1</Flammability>
       <Beauty>15</Beauty>
       <MarketValue>100</MarketValue>
     </statBases>

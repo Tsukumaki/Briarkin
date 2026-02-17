@@ -12,10 +12,52 @@ namespace Briarkin
     {
         private PheromoneControlGroup controlGroup;
 
+        private List<PheromoneControlGroup> mergedControlGroups;
+
         public Gizmo_PheromoneGroup(PheromoneControlGroup controlGroup)
         {
             this.controlGroup = controlGroup;
             Order = -80f + controlGroup.index;
+        }
+
+        public override bool GroupsWith(Gizmo other)
+        {
+            if (!(other is Gizmo_PheromoneGroup gizmo))
+            {
+                return false;
+            }
+            if (gizmo.controlGroup == controlGroup)
+            {
+                return true;
+            }
+            if (controlGroup.gene == gizmo.controlGroup.gene && controlGroup.ThrallsForUI.Count == 0 && gizmo.controlGroup.ThrallsForUI.Count == 0)
+            {
+                return true;
+            }
+            if (mergedControlGroups.NotNullAndContains(gizmo.controlGroup))
+            {
+                mergedControlGroups.Remove(gizmo.controlGroup);
+            }
+            return false;
+        }
+
+        public override void MergeWith(Gizmo gizmo)
+        {
+            if (!(gizmo is Gizmo_PheromoneGroup gizmo_Pheromone))
+            {
+                Log.ErrorOnce("Tried to merge Gizmo_PheromoneGroup with unexpected type", 345234236);
+            }
+            else if (gizmo_Pheromone.controlGroup != controlGroup)
+            {
+                if (mergedControlGroups == null)
+                {
+                    mergedControlGroups = new List<PheromoneControlGroup>();
+                }
+                if (!mergedControlGroups.Contains(gizmo_Pheromone.controlGroup))
+                {
+                    mergedControlGroups.Add(gizmo_Pheromone.controlGroup);
+                }
+            }
         }
 
         public override float GetWidth(float maxWidth) => 130f;
@@ -26,13 +68,22 @@ namespace Briarkin
 
             Rect rect = new Rect(topLeft.x, topLeft.y, GetWidth(maxWidth), 75f);
             Rect inner = rect.ContractedBy(6f);
-            Material material = (parms.lowLight || controlGroup.thralls.Count == 0) ? TexUI.GrayscaleGUI : null;
+            Material material = (parms.lowLight || controlGroup.ThrallsForUI.Count == 0) ? TexUI.GrayscaleGUI : null;
             GUI.color = parms.lowLight ? Command.LowLightBgColor : Color.white;
             GenUI.DrawTextureWithMaterial(rect, parms.shrunk ? Command.BGTexShrunk : Command.BGTex, material);
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
-            string label = "Bri_PheromoneGroup".Translate(controlGroup.index + 1);
+            string label = (!mergedControlGroups.NullOrEmpty()) ? "Groups".Translate() : "Group".Translate();
+            label += " " + (controlGroup.index + 1);
+            if (!mergedControlGroups.NullOrEmpty())
+            {
+                mergedControlGroups.SortBy((PheromoneControlGroup c) => c.index);
+                for (int i = 0; i < mergedControlGroups.Count; i++)
+                {
+                    label += ", " + (mergedControlGroups[i].index + 1);
+                }
+            }
             Rect labelRect = inner;
             Vector2 labelSize = Text.CalcSize(label);
             labelRect.width = labelSize.x;
@@ -51,7 +102,7 @@ namespace Briarkin
                     return new GizmoResult(GizmoState.Interacted, Event.current);
                 }
             }
-            if (controlGroup.thralls.Count == 0)
+            if (controlGroup.ThrallsForUI.Count == 0)
             {
                 GUI.color = ColoredText.SubtleGrayColor;
                 Text.Anchor = TextAnchor.MiddleCenter;
@@ -73,7 +124,7 @@ namespace Briarkin
             {
                 cols = Mathf.FloorToInt(gridRect.width / s);
                 rows = Mathf.FloorToInt(gridRect.height / s);
-                if (cols * rows >= controlGroup.thralls.Count)
+                if (cols * rows >= controlGroup.ThrallsForUI.Count)
                 {
                     cellSize = s;
                     break;
@@ -88,9 +139,9 @@ namespace Briarkin
             {
                 for (int c = 0; c < cols; c++)
                 {
-                    if (drawnCount >= controlGroup.thralls.Count) break;
+                    if (drawnCount >= controlGroup.ThrallsForUI.Count) break;
 
-                    Pawn thrall = controlGroup.thralls[drawnCount];
+                    Pawn thrall = controlGroup.ThrallsForUI[drawnCount];
                     Rect cellRect = new Rect(gridRect.x + c * cellSize + xOffset, gridRect.y + r * cellSize + yOffset, cellSize, cellSize);
                     RenderTexture image = PortraitsCache.Get(thrall, new Vector2(cellSize, cellSize), Rot4.South, cameraZoom: 1.5f);
                     GUI.DrawTexture(cellRect, image);
@@ -126,7 +177,7 @@ namespace Briarkin
                 {
                     string text = "Bri_PheromoneGroup".Translate(controlGroup.index + 1).Colorize(ColoredText.TipSectionTitleColor) + "\n\n";
                     text += "Bri_SelectGroupThralls".Translate() + "\n";
-                    var entries = controlGroup.thralls.Select(t => t.LabelShortCap).ToList();
+                    var entries = controlGroup.ThrallsForUI.ConvertAll(t => t.LabelShortCap);
                     if (entries.Any()) text += entries.ToLineList(" - ");
                     return text;
                 }, 928374);

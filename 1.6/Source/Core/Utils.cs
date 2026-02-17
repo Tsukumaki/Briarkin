@@ -228,7 +228,7 @@ namespace Briarkin
             if (pawn.Map.IsRaining()) radius *= 2f;
 
             var victims = GenRadial.RadialDistinctThingsAround(pawn.Position, pawn.Map, radius, true).OfType<Pawn>()
-                                   .Where(p => p != pawn)
+                                   .Where(p => p != pawn && GenSight.LineOfSight(pawn.Position, p.Position, pawn.Map))
                                    .ToList();
             Log($"Shatterspleen triggered by {pawn.LabelShort} at {pawn.Position}. Radius: {radius}. Victims: {victims.Count}.");
 

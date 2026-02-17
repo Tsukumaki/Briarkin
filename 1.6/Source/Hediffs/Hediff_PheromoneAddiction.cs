@@ -171,7 +171,7 @@ namespace Briarkin
             {
                 yield return gizmo;
             }
-            if (IsThrall && master != null)
+            if (IsThrall && master != null && pawn.RaceProps.Humanlike)
             {
                 var gene = master.genes?.GetGene(DefsOf.Bri_PheromoneSecretion) as Gene_PheromoneSecretion;
                 if (gene != null)

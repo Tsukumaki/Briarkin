@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Verse;
 
 namespace Briarkin
@@ -6,6 +7,7 @@ namespace Briarkin
     public class PheromoneControlGroup : IExposable
     {
         public List<Pawn> thralls;
+        private List<Pawn> thrallsForUI;
         public int index;
         public Gene_PheromoneSecretion gene;
         public PheromoneControlGroup() { }
@@ -14,12 +16,24 @@ namespace Briarkin
             this.gene = gene;
             this.index = index;
             thralls = new List<Pawn>();
+            thrallsForUI = new List<Pawn>();
+        }
+
+        public List<Pawn> ThrallsForUI => thrallsForUI;
+
+        private void RefreshThrallsForUI()
+        {
+            thrallsForUI = thralls.Where(x => x.RaceProps.Humanlike).ToList();
         }
 
         public void ValidateThralls()
         {
             thralls ??= new List<Pawn>();
-            thralls.RemoveAll(x => x == null || x.Destroyed || x.Dead || x.Discarded);
+            var count = thralls.RemoveAll(x => x == null || x.Destroyed || x.Dead || x.Discarded);
+            if (count != 0)
+            {
+                RefreshThrallsForUI();
+            }
         }
 
         public void AddThrall(Pawn thrall)
@@ -28,12 +42,14 @@ namespace Briarkin
             if (!thralls.Contains(thrall))
             {
                 thralls.Add(thrall);
+                RefreshThrallsForUI();
             }
         }
 
         public void RemoveThrall(Pawn thrall)
         {
             thralls.Remove(thrall);
+            RefreshThrallsForUI();
         }
 
         public void Assign(Pawn pawn)

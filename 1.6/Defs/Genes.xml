@@ -234,7 +234,7 @@
     <defName>Bri_BriarSkin</defName>
     <label>briar skin</label>
     <description>Carriers of this gene have briars entwining their bodies.</description>
-    <iconPath>Briarkin/UI/Genes/BriarSkin</iconPath>
+    <iconPath>Briarkin/UI/Genes/Briarskin</iconPath>
     <displayCategory>Cosmetic</displayCategory>
     <fur>Bri_BriarSkin</fur>
     <bodyType>Standard</bodyType>

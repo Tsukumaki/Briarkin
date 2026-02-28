@@ -10,7 +10,7 @@ namespace Briarkin
         public override Job TryGiveJob(Pawn pawn)
         {
             var otherTwinids = pawn.Map.mapPawns.AllPawnsSpawned
-                .Where(p => p.def == pawn.def && p != pawn && !p.Dead && pawn.CanSee(p))
+                .Where(p => p.def == pawn.def && p != pawn && !p.Dead && pawn.CanReach(p, PathEndMode.Touch, Danger.Deadly))
                 .ToList();
 
             if (otherTwinids.Any())

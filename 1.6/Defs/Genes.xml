@@ -46,6 +46,26 @@
     <displayOrderInCategory>300</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>
     <biostatArc>1</biostatArc>
+    <skinColorOverride>(255, 255, 255)</skinColorOverride>
+    <exclusionTags>
+      <li>SkinColorOverride</li>
+      <li>HairStyle</li>
+      <li>BeardStyle</li>
+    </exclusionTags>
+    <fur>Bri_ThrallSkin</fur>
+    <forcedHeadTypes>
+      <li>Bri_ThrallHead</li>
+    </forcedHeadTypes>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Thrall Skin</debugLabel>
+        <nodeClass>Briarkin.PawnRenderNode_BriarSkin</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Fur</workerClass>
+        <baseLayer>5</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <parentTagDef>Body</parentTagDef>
+      </li>
+    </renderNodeProperties>
     <disablesNeeds>
       <li>Food</li>
       <li>Rest</li>
@@ -219,6 +239,9 @@
     <fur>Bri_BriarSkin</fur>
     <bodyType>Standard</bodyType>
     <skinColorOverride>(184, 201, 140)</skinColorOverride>
+    <forcedHeadTypes>
+      <li>Bri_BriarkinHead</li>
+    </forcedHeadTypes>
     <renderNodeProperties>
       <li>
         <debugLabel>Briar Skin</debugLabel>
@@ -239,8 +262,8 @@
     <defName>Bri_BriarSkin</defName>
     <noGraphic>true</noGraphic>
     <bodyTypeGraphicPaths>
-      <Male>Briarkin/Body/BriarSkin/Briarkin_Male</Male>
-      <Female>Briarkin/Body/BriarSkin/Briarkin_Female</Female>
+      <Male>Briarkin/Bodies/Briarkin/Briarkin_Male</Male>
+      <Female>Briarkin/Bodies/Briarkin/Briarkin_Female</Female>
       <Child>Things/Pawn/Humanlike/Bodies/Naked_Child</Child>
       <Baby>Things/Pawn/Humanlike/Bodies/Naked_Child</Baby>      <!-- Always covered by swaddled graphic -->
     </bodyTypeGraphicPaths>
@@ -275,5 +298,16 @@
       </li>
     </forcedTraits>
   </GeneDef>
+
+  <FurDef>
+    <defName>Bri_ThrallSkin</defName>
+    <noGraphic>true</noGraphic>
+    <bodyTypeGraphicPaths>
+      <Male>Briarkin/Bodies/Thrall/Naked_Thrallkin</Male>
+      <Female>Briarkin/Bodies/Thrall/Naked_Thrallkin</Female>
+      <Child>Things/Pawn/Humanlike/Bodies/Naked_Child</Child>
+      <Baby>Things/Pawn/Humanlike/Bodies/Naked_Child</Baby>      <!-- Always covered by swaddled graphic -->
+    </bodyTypeGraphicPaths>
+  </FurDef>
 
 </Defs>

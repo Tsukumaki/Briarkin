@@ -19,6 +19,7 @@
       <deathAction>
         <workerClass>Briarkin.DeathActionWorker_Twinid</workerClass>
       </deathAction>
+      <hasGenders>false</hasGenders>
       <baseBodySize>0.2</baseBodySize>
       <baseHealthScale>0.5</baseHealthScale>
       <baseHungerRate>0.1</baseHungerRate>
@@ -67,7 +68,7 @@
         <capacities>
           <li>Cut</li>
         </capacities>
-        <power>3</power>
+        <power>12</power>
         <cooldownTime>2</cooldownTime>
         <linkedBodyPartsGroup>Bri_Tendrils</linkedBodyPartsGroup>
         <surpriseAttack>
@@ -85,7 +86,7 @@
         <capacities>
           <li>Blunt</li>
         </capacities>
-        <power>2</power>
+        <power>8</power>
         <cooldownTime>2</cooldownTime>
         <linkedBodyPartsGroup>Bri_Tendrils</linkedBodyPartsGroup>
         <armorPenetration>0.28</armorPenetration>
@@ -101,19 +102,19 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Briarkin/Pawn/Animal/Twinid/Twinid</texPath>
+          <texPath>Briarkin/Animals/Twinid/Twinid</texPath>
           <drawSize>0.6</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Briarkin/Pawn/Animal/Twinid/Twinid</texPath>
+          <texPath>Briarkin/Animals/Twinid/Twinid</texPath>
           <drawSize>0.8</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Briarkin/Pawn/Animal/Twinid/Twinid</texPath>
+          <texPath>Briarkin/Animals/Twinid/Twinid</texPath>
           <drawSize>1.0</drawSize>
         </bodyGraphicData>
       </li>
@@ -129,7 +130,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Briarkin/Pawn/Animal/BriarBeast/BriarBeast</texPath>
+          <texPath>Briarkin/Animals/Briar_Beast/BriarBeast</texPath>
           <drawSize>2.0</drawSize>
         </bodyGraphicData>
       </li>
@@ -154,6 +155,7 @@
     </statBases>
     <race>
       <body>Bri_BriarBeastBody</body>
+      <hasGenders>false</hasGenders>
       <baseBodySize>2.0</baseBodySize>
       <baseHealthScale>2.5</baseHealthScale>
       <baseHungerRate>0.8</baseHungerRate>

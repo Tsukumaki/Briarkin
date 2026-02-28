@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <StyleItemCategoryDef>
+    <defName>Bri_BriarHair</defName>
+    <label>briar hair</label>
+  </StyleItemCategoryDef>
+
+  <HeadTypeDef>
+    <defName>Bri_BriarkinHead</defName>
+    <graphicPath>Briarkin/Bodies/Briarkin_Head/BriarkinHead</graphicPath>
+  </HeadTypeDef>
+
+  <HeadTypeDef>
+    <defName>Bri_ThrallHead</defName>
+    <graphicPath>Briarkin/Bodies/Thrall_head/ThrallkinHead</graphicPath>
+  </HeadTypeDef>
+
+  <HairDef Name="Bri_HairBase" Abstract="True">
+    <styleGender>Any</styleGender>
+    <category>Bri_BriarHair</category>
+    <styleTags>
+      <li>Bri_BriarHair</li>
+      <li>Urban</li>
+      <li>Rural</li>
+      <li>Punk</li>
+      <li>Tribal</li>
+    </styleTags>
+    <requiredGene>Bri_BriarHair</requiredGene>
+  </HairDef>
+
+  <HairDef ParentName="Bri_HairBase">
+    <defName>Bri_Medusa</defName>
+    <label>medusa</label>
+    <texPath>Briarkin/Hairs/Medusa</texPath>
+  </HairDef>
+
+  <HairDef ParentName="Bri_HairBase">
+    <defName>Bri_RibbonBouquet</defName>
+    <label>ribbon bouquet</label>
+    <texPath>Briarkin/Hairs/RibbonBouquet</texPath>
+  </HairDef>
+
+  <HairDef ParentName="Bri_HairBase">
+    <defName>Bri_RoseBouquet</defName>
+    <label>rose bouquet</label>
+    <texPath>Briarkin/Hairs/RoseBouquet</texPath>
+  </HairDef>
+
+  <HairDef ParentName="Bri_HairBase">
+    <defName>Bri_Rosebud</defName>
+    <label>rosebud</label>
+    <texPath>Briarkin/Hairs/Rosebud</texPath>
+  </HairDef>
+
+  <HairDef ParentName="Bri_HairBase">
+    <defName>Bri_Thorns</defName>
+    <label>thorns</label>
+    <texPath>Briarkin/Hairs/Thorns</texPath>
+  </HairDef>
+
+  <HairDef ParentName="Bri_HairBase">
+    <defName>Bri_VenusBunny</defName>
+    <label>venus bunny</label>
+    <texPath>Briarkin/Hairs/VenusBunny</texPath>
+  </HairDef>
+
+  <HairDef ParentName="Bri_HairBase">
+    <defName>Bri_VenusTwintails</defName>
+    <label>venus twintails</label>
+    <texPath>Briarkin/Hairs/VenusTwintails</texPath>
+  </HairDef>
+
+</Defs>

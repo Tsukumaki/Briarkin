@@ -51,13 +51,13 @@ namespace Briarkin
                 }
                 parasiticPower.AddBond(host);
                 Log($"Successfully formed parasitic bond between {parasite.LabelShort} and {host.LabelShort}.");
-                
+
                 if (!parasite.relations.DirectRelationExists(DefsOf.Bri_ParasiticBondRel, host))
                 {
                     parasite.relations.AddDirectRelation(DefsOf.Bri_ParasiticBondRel, host);
                     Log($"Added Bri_ParasiticBondRel relation between {parasite.Name} and {host.Name}");
                 }
-                
+
                 if (host.RaceProps.Humanlike)
                 {
                     CreateMutualLoveRelationship(parasite, host);
@@ -185,7 +185,7 @@ namespace Briarkin
         {
             if (hediff == DefsOf.Bri_ExcessiveBleeding)
             {
-                if (pawn.kindDef == DefsOf.Bri_Twinid || pawn.kindDef == DefsOf.Bri_BriarBeast)
+                if (pawn.kindDef == DefsOf.Bri_Twinid || pawn.kindDef == DefsOf.Bri_BriarBeast || pawn.RaceProps.IsFlesh is false)
                 {
                     return true;
                 }

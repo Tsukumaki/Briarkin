@@ -29,8 +29,9 @@ namespace Briarkin
         public void ValidateThralls()
         {
             thralls ??= new List<Pawn>();
-            var count = thralls.RemoveAll(x => x == null || x.Destroyed || x.Dead || x.Discarded);
-            if (count != 0)
+            int count = thralls.RemoveAll(x => x == null || x.Destroyed || x.Dead || x.Discarded);
+            
+            if (count != 0 || thrallsForUI == null)
             {
                 RefreshThrallsForUI();
             }

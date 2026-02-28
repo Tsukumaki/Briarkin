@@ -56,6 +56,13 @@ namespace Briarkin
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 InitializeGroups();
+                if (controlGroups != null)
+                {
+                    foreach (var group in controlGroups)
+                    {
+                        group.gene = this;
+                    }
+                }
             }
         }
 

@@ -8,6 +8,7 @@
     <iconPath>Briarkin/UI/Genes/UnnaturalBeauty</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>100</displayOrderInCategory>
+    <selectionWeight>0</selectionWeight>
     <biostatCpx>1</biostatCpx>
     <biostatArc>1</biostatArc>
     <statOffsets>
@@ -44,6 +45,7 @@
     <iconPath>Briarkin/UI/Genes/Entwined</iconPath>
     <displayCategory>Archite</displayCategory>
     <displayOrderInCategory>300</displayOrderInCategory>
+    <selectionWeight>0</selectionWeight>
     <biostatCpx>1</biostatCpx>
     <biostatArc>1</biostatArc>
     <skinColorOverride>(255, 255, 255)</skinColorOverride>
@@ -103,7 +105,7 @@
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>500</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>
-	<biostatMet>-2</biostatMet>
+    <biostatMet>-2</biostatMet>
     <aptitudes>
       <Plants>4</Plants>
     </aptitudes>
@@ -183,7 +185,6 @@
   </GeneDef>
   <GeneDef Name="Bri_GeneGenderBase" Abstract="True">
     <displayCategory>Reproduction</displayCategory>
-    <randomChosen>true</randomChosen>
     <exclusionTags>
       <li>Gender</li>
     </exclusionTags>
@@ -192,7 +193,6 @@
 
   <GeneDef Name="Bri_GeneSkinColorBase" Abstract="True">
     <displayCategory>Cosmetic_Skin</displayCategory>
-    <randomChosen>true</randomChosen>
     <exclusionTags>
       <li>SkinColorOverride</li>
     </exclusionTags>
@@ -219,9 +219,12 @@
   <GeneDef ParentName="GeneHairStyleBase">
     <defName>Bri_BriarHair</defName>
     <label>briar hair</label>
+    <geneClass>Briarkin.Gene_BriarHair</geneClass>
     <description>Carriers of this gene have briars entwined within their hair.</description>
     <iconPath>Briarkin/UI/Genes/BriarHair</iconPath>
     <displayCategory>Cosmetic</displayCategory>
+    <selectionWeight>0</selectionWeight>
+    <hairColorOverride>(255, 255, 255)</hairColorOverride>
     <hairTagFilter>
       <whitelist>true</whitelist>
       <tags>
@@ -236,6 +239,7 @@
     <description>Carriers of this gene have briars entwining their bodies.</description>
     <iconPath>Briarkin/UI/Genes/Briarskin</iconPath>
     <displayCategory>Cosmetic</displayCategory>
+    <selectionWeight>0</selectionWeight>
     <fur>Bri_BriarSkin</fur>
     <bodyType>Standard</bodyType>
     <skinColorOverride>(184, 201, 140)</skinColorOverride>

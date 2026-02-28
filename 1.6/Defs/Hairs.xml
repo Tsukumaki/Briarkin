@@ -9,11 +9,19 @@
   <HeadTypeDef>
     <defName>Bri_BriarkinHead</defName>
     <graphicPath>Briarkin/Bodies/Briarkin_Head/BriarkinHead</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes>
+      <li>Bri_BriarSkin</li>
+    </requiredGenes>
   </HeadTypeDef>
 
   <HeadTypeDef>
     <defName>Bri_ThrallHead</defName>
     <graphicPath>Briarkin/Bodies/Thrall_head/ThrallkinHead</graphicPath>
+    <randomChosen>false</randomChosen>
+    <requiredGenes>
+      <li>Bri_Entwined</li>
+    </requiredGenes>
   </HeadTypeDef>
 
   <HairDef Name="Bri_HairBase" Abstract="True">

@@ -8,17 +8,25 @@ namespace Briarkin
         public override void PostAdd()
         {
             base.PostAdd();
-
             pawn.story.bodyType = BodyTypeDefOf.Male;
+            ApplyBaldnessAndNoTattoos();
+            RemoveNonParasiticBond();
+            pawn.Drawer.renderer.SetAllGraphicsDirty();
+        }
+
+        public void ApplyBaldnessAndNoTattoos()
+        {
+            if (pawn.story != null)
+            {
+                pawn.story.hairDef = HairDefOf.Bald;
+            }
 
             if (pawn.style != null)
             {
-                pawn.story.hairDef = HairDefOf.Bald;
                 pawn.style.beardDef = BeardDefOf.NoBeard;
+                pawn.style.FaceTattoo = TattooDefOf.NoTattoo_Face;
+                pawn.style.BodyTattoo = TattooDefOf.NoTattoo_Body;
             }
-
-            RemoveNonParasiticBond();
-            pawn.Drawer.renderer.SetAllGraphicsDirty();
         }
 
         private void RemoveNonParasiticBond()

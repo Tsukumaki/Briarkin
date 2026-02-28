@@ -70,5 +70,6 @@ namespace Briarkin
         public static ThingDef Bri_WaterBed;
         public static ThingDef Bri_Plant_CoilingVine;
         public static GeneDef Bri_UnnaturalBeauty;
+        public static GeneDef Bri_BriarHair;
     }
 }

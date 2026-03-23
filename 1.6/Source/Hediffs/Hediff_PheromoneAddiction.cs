@@ -80,8 +80,11 @@ namespace Briarkin
                 {
                     if (pawn.RaceProps.Humanlike)
                     {
-                        var severityChange = severityPerDayHuman * (interval / (float)GenDate.TicksPerDay);
-                        Severity = Mathf.Max(0f, Severity - severityChange);
+                        if (!pawn.health.hediffSet.HasHediff(DefsOf.Bri_ParasiticBondHediff))
+                        {
+                            var severityChange = severityPerDayHuman * (interval / (float)GenDate.TicksPerDay);
+                            Severity = Mathf.Max(0f, Severity - severityChange);
+                        }
                     }
                     else
                     {
@@ -103,9 +106,9 @@ namespace Briarkin
 
         private bool ShouldJoinColony()
         {
-            return pawn.Faction != Faction.OfPlayer &&
+            return (pawn.Faction != Faction.OfPlayer &&
                    (pawn.IsPrisoner || pawn.HostFaction == Faction.OfPlayer ||
-                    (pawn.guest != null && pawn.guest.GuestStatus == GuestStatus.Guest));
+                    (pawn.guest != null && pawn.guest.GuestStatus == GuestStatus.Guest))) || pawn.IsSlave;
         }
 
         public void NotifyInteraction(bool lovin = false)
@@ -145,9 +148,21 @@ namespace Briarkin
 
         private void BecomeThrall()
         {
+            bool joined = false;
             if (ShouldJoinColony())
             {
-                pawn.SetFaction(Faction.OfPlayer);
+                if (pawn.IsSlave)
+                {
+                    pawn.guest?.SetGuestStatus(null);
+                }
+                if (pawn.Faction != Faction.OfPlayer)
+                {
+                    pawn.SetFaction(Faction.OfPlayer);
+                }
+                joined = true;
+            }
+            if (joined)
+            {
                 Messages.Message("Bri_ThrallJoinedColony".Translate(pawn.LabelShort, master.LabelShort), pawn, MessageTypeDefOf.PositiveEvent);
             }
 

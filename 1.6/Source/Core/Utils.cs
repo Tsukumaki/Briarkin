@@ -129,6 +129,36 @@ namespace Briarkin
             return parasiticPower != null;
         }
 
+        public static bool CanReceivePheromoneAddictionFrom(this Pawn target, Pawn source)
+        {
+            Pawn parasite = target.GetParasite();
+            if (parasite != null && parasite != source) return false;
+            return true;
+        }
+
+        public static void HandleRomanceOrLovin(Pawn initiator, Pawn recipient)
+        {
+            void Apply(Pawn source, Pawn target)
+            {
+                if (source.HasGene(DefsOf.Bri_ParasiticBond))
+                {
+                    TryFormParasiticBond(source, target);
+                }
+                if (source.HasGene(DefsOf.Bri_PheromoneSecretion))
+                {
+                    if (!target.HasPermanentPheromoneAddiction() && !target.IsPheromoneAddictedTo(source) && target.CanReceivePheromoneAddictionFrom(source))
+                    {
+                        var addiction = (Hediff_PheromoneAddiction)HediffMaker.MakeHediff(DefsOf.Bri_PheromoneAddiction, target);
+                        addiction.master = source;
+                        target.health.AddHediff(addiction);
+                    }
+                }
+            }
+
+            Apply(initiator, recipient);
+            Apply(recipient, initiator);
+        }
+
         public static bool IsInParasiticBondWith(this Pawn host, Pawn parasite)
         {
             return host.GetParasite() == parasite;
@@ -257,16 +287,13 @@ namespace Briarkin
 
         public static void HandleLovinOutcome(Pawn pawnA, Pawn pawnB)
         {
+            HandleRomanceOrLovin(pawnA, pawnB);
             if (pawnA.HasGene(DefsOf.Bri_ParasiticBond))
             {
-                Log($"Lovin' occurred: {pawnA.LabelShort} (Parasite) attempting to form parasitic bond with {pawnB.LabelShort} (Host).");
-                TryFormParasiticBond(pawnA, pawnB);
                 TryGainPsyfocus(pawnA);
             }
             if (pawnB.HasGene(DefsOf.Bri_ParasiticBond))
             {
-                Log($"Lovin' occurred: {pawnB.LabelShort} (Parasite) attempting to form parasitic bond with {pawnA.LabelShort} (Host).");
-                TryFormParasiticBond(pawnB, pawnA);
                 TryGainPsyfocus(pawnB);
             }
             pawnA.GetAddictionHediff()?.NotifyInteraction(lovin: true);

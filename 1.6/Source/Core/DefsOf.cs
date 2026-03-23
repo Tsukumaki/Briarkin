@@ -31,6 +31,7 @@ namespace Briarkin
         public static ThingDef Bri_SeedOfYouth;
         public static ThingDef Bri_RainCaller;
         public static ThingDef Bri_SacredTree;
+        public static ThingDef Bri_Amrita;
         public static ThingDef PoluxSeed;
         public static ThingDef Apparel_HatHood;
 

@@ -41,6 +41,7 @@ namespace Briarkin
                     var fleckData = FleckMaker.GetDataStatic(pos, map, FleckDefOf.DustPuffThick, 3f);
                     fleckData.rotationRate = Rand.Range(-30f, 30f);
                     fleckData.instanceColor = new ColorInt(255, 20, 147).ToColor;
+                    fleckData.solidTimeOverride = 60f;
                     map.flecks.CreateFleck(fleckData);
                 }
             }
@@ -55,6 +56,12 @@ namespace Briarkin
                     if (pawn.HasPermanentPheromoneAddiction())
                     {
                         Utils.Log($"{pawn.LabelShort} already has a permanent pheromone addiction. Skipping.");
+                        continue;
+                    }
+
+                    if (!pawn.CanReceivePheromoneAddictionFrom(caster))
+                    {
+                        Utils.Log($"{pawn.LabelShort} cannot receive pheromone addiction from {caster.LabelShort} due to existing parasite.");
                         continue;
                     }
 

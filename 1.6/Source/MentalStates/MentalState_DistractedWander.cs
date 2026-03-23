@@ -1,4 +1,3 @@
-using RimWorld;
 using Verse.AI;
 
 namespace Briarkin

@@ -43,6 +43,9 @@
     <iconPath>Briarkin/UI/Xenotypes/EntwinedThrall</iconPath>
     <inheritable>true</inheritable>
     <genes>
+      <li>PerfectImmunity</li>
+      <li>Ageless</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">VacuumResistance_Total</li>
       <li>Bri_Photogenic</li>
       <li>Bri_Entwined</li>
       <li>Bri_GreenThumb</li>

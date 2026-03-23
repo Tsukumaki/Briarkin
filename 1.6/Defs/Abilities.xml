@@ -67,7 +67,7 @@
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>
       <warmupTime>1.0</warmupTime>
-      <range>3.9</range>
+      <range>7.9</range>
       <drawAimPie>false</drawAimPie>
       <targetParams>
         <canTargetSelf>true</canTargetSelf>

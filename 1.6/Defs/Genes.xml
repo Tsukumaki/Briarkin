@@ -53,6 +53,7 @@
       <li>SkinColorOverride</li>
       <li>HairStyle</li>
       <li>BeardStyle</li>
+      <li>Jaw</li>
     </exclusionTags>
     <fur>Bri_ThrallSkin</fur>
     <forcedHeadTypes>

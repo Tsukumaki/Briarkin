@@ -11,6 +11,11 @@ namespace Briarkin
             pawn.story.bodyType = BodyTypeDefOf.Male;
             ApplyBaldnessAndNoTattoos();
             RemoveNonParasiticBond();
+
+            pawn.story.headType = def.forcedHeadTypes[0];
+            pawn.story.skinColorOverride = def.skinColorOverride;
+            pawn.story.furDef = def.fur;
+
             pawn.Drawer.renderer.SetAllGraphicsDirty();
         }
 
@@ -36,8 +41,11 @@ namespace Briarkin
                 DirectPawnRelation rel = pawn.relations.DirectRelations[i];
                 if (rel.def != DefsOf.Bri_ParasiticBondRel)
                 {
-                    pawn.relations.RemoveDirectRelation(rel.def, rel.otherPawn);
-                    Log.Message($"[DEBUG] Removed non-parasitic bond relation '{rel.def.defName}' between {pawn.Name} and {rel.otherPawn.Name}");
+                    if (pawn.relations.DirectRelationExists(rel.def, rel.otherPawn))
+                    {
+                        pawn.relations.RemoveDirectRelation(rel.def, rel.otherPawn);
+                        Log.Message($"[DEBUG] Removed non-parasitic bond relation '{rel.def.defName}' between {pawn.Name} and {rel.otherPawn.Name}");
+                    }
                 }
             }
         }

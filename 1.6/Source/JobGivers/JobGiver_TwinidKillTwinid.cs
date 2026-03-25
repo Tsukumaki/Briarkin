@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -17,7 +17,6 @@ namespace Briarkin
             {
                 Pawn closest = otherTwinids.OrderBy(p => p.Position.DistanceTo(pawn.Position)).First();
                 Job job = JobMaker.MakeJob(JobDefOf.AttackMelee, closest);
-                job.maxNumMeleeAttacks = 1;
                 job.expiryInterval = 500;
                 job.killIncappedTarget = true;
                 return job;

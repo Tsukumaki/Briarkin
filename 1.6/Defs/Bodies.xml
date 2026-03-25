@@ -30,7 +30,7 @@
   <BodyPartDef>
     <defName>Bri_BeastCore</defName>
     <label>core</label>
-    <hitPoints>60</hitPoints>
+    <hitPoints>240</hitPoints>
     <bleedRate>0</bleedRate>
     <tags>
       <li>ConsciousnessSource</li>
@@ -42,7 +42,7 @@
   <BodyPartDef>
     <defName>Bri_BeastTendril</defName>
     <label>tendril</label>
-    <hitPoints>35</hitPoints>
+    <hitPoints>70</hitPoints>
     <frostbiteVulnerability>0.1</frostbiteVulnerability>
     <tags>
       <li>MovingLimbCore</li>
@@ -52,7 +52,7 @@
   <BodyPartDef>
     <defName>Bri_BeastWaterBubble</defName>
     <label>water bubble</label>
-    <hitPoints>5</hitPoints>
+    <hitPoints>10</hitPoints>
   </BodyPartDef>
 
   <BodyPartGroupDef>
@@ -66,8 +66,7 @@
     <corePart>
       <def>Bri_TwinidCore</def>
       <height>Middle</height>
-      <depth>Inside</depth>
-      <coverage>0.5</coverage>
+      <depth>Outside</depth>
       <groups>
         <li>Torso</li>
       </groups>
@@ -81,6 +80,7 @@
           <def>Bri_TwinidTendril</def>
           <customLabel>tendril 1</customLabel>
           <coverage>0.2</coverage>
+          <height>Bottom</height>
           <groups>
             <li>Bri_Tendrils</li>
           </groups>
@@ -89,6 +89,7 @@
           <def>Bri_TwinidTendril</def>
           <customLabel>tendril 2</customLabel>
           <coverage>0.2</coverage>
+          <height>Bottom</height>
           <groups>
             <li>Bri_Tendrils</li>
           </groups>
@@ -97,6 +98,7 @@
           <def>Bri_TwinidTendril</def>
           <customLabel>tendril 3</customLabel>
           <coverage>0.2</coverage>
+          <height>Bottom</height>
           <groups>
             <li>Bri_Tendrils</li>
           </groups>
@@ -105,6 +107,7 @@
           <def>Bri_TwinidTendril</def>
           <customLabel>tendril 4</customLabel>
           <coverage>0.2</coverage>
+          <height>Bottom</height>
           <groups>
             <li>Bri_Tendrils</li>
           </groups>

@@ -15,6 +15,17 @@ namespace Briarkin
         public bool IsThrall => CurStageIndex >= 1;
         public bool IsPermanent => CurStageIndex >= 2;
         public bool IsInWithdrawalPhase => CurStageIndex == 1;
+
+        public override void PostAdd(DamageInfo? dinfo)
+        {
+            base.PostAdd(dinfo);
+            if (pawn.kindDef == DefsOf.Bri_Twinid && !pawn.health.hediffSet.HasHediff(DefsOf.Bri_ParasiticEvolution))
+            {
+                Hediff evolutionHediff = HediffMaker.MakeHediff(DefsOf.Bri_ParasiticEvolution, pawn);
+                pawn.health.AddHediff(evolutionHediff);
+            }
+        }
+
         public override string TipStringExtra
         {
             get

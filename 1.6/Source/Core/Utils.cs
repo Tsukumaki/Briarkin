@@ -63,12 +63,6 @@ namespace Briarkin
                     CreateMutualLoveRelationship(parasite, host);
                 }
 
-                if (host.kindDef == DefsOf.Bri_Twinid)
-                {
-                    Log($"Twinid {host.LabelShort} is receiving Parasitic Evolution hediff.");
-                    Hediff evolutionHediff = HediffMaker.MakeHediff(DefsOf.Bri_ParasiticEvolution, host);
-                    host.health.AddHediff(evolutionHediff);
-                }
                 return true;
             }
             return false;
@@ -213,6 +207,10 @@ namespace Briarkin
 
         public static bool IsImmuneTo(this Pawn pawn, HediffDef hediff)
         {
+            if (pawn.kindDef == DefsOf.Bri_BriarBeast && (hediff == DefsOf.Bri_ExcessiveBleeding || hediff == DefsOf.Bri_EntwineHediff))
+            {
+                return true;
+            }
             if (hediff == DefsOf.Bri_ExcessiveBleeding)
             {
                 if (pawn.kindDef == DefsOf.Bri_Twinid || pawn.kindDef == DefsOf.Bri_BriarBeast || pawn.RaceProps.IsFlesh is false)
@@ -264,6 +262,8 @@ namespace Briarkin
 
             foreach (Pawn p in victims)
             {
+                if (p.kindDef == DefsOf.Bri_BriarBeast) continue;
+
                 p.health.AddHediff(DefsOf.Bri_ExcessiveBleeding);
                 for (int i = 0; i < 3; i++)
                 {

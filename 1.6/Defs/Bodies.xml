@@ -120,11 +120,10 @@
     <defName>Bri_BriarBeastBody</defName>
     <label>briar beast</label>
     <corePart>
-      <def>Bri_BeastCore</def>
-      <coverage>0.1</coverage>
-      <height>Middle</height>
-      <depth>Inside</depth>
-      <parts>
+        <def>Bri_BeastCore</def>
+        <coverage>0.1</coverage>
+        <height>Middle</height>
+        <parts>
         <li>
           <def>Bri_BeastWaterBubble</def>
           <coverage>0.45</coverage>

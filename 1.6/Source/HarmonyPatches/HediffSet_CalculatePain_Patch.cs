@@ -9,6 +9,11 @@ namespace Briarkin
     {
         public static void Postfix(HediffSet __instance, ref float __result)
         {
+            if (__instance.pawn.kindDef == DefsOf.Bri_BriarBeast)
+            {
+                __result = 0f;
+                return;
+            }
             if (__result > 0f && __instance.pawn.TryGetBondCount(out int bondCount) && bondCount > 0)
             {
                 float reduction = 0.02f * bondCount;

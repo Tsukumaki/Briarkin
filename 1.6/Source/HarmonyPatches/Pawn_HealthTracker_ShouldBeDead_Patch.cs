@@ -14,7 +14,7 @@ namespace Briarkin
             }
 
             var corePart = ___pawn.RaceProps.body.corePart;
-            if (PawnCapacityUtility.CalculatePartEfficiency(__instance.hediffSet, corePart) > 0.0001f)
+            if (PawnCapacityUtility.CalculatePartEfficiency(__instance.hediffSet, corePart) > 0)
             {
                 __result = false;
             }

@@ -152,6 +152,8 @@
       <PsychicSensitivity>3.0</PsychicSensitivity>
       <Flammability>2.0</Flammability>
       <Wildness>0</Wildness>
+      <IncomingDamageFactor>0.5</IncomingDamageFactor>
+      <StaggerDurationFactor>0</StaggerDurationFactor>
     </statBases>
     <race>
       <body>Bri_BriarBeastBody</body>

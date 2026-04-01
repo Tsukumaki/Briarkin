@@ -11,12 +11,22 @@ namespace Briarkin
     {
         private static HashSet<Pawn> explodedPawnsThisTick = new HashSet<Pawn>();
 
-        public static void Prefix(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit, ref bool __state)
+        public static bool Prefix(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit, ref bool __state)
         {
+            if (__instance.kindDef == DefsOf.Bri_BriarBeast)
+            {
+                var corePart = __instance.RaceProps.body.corePart;
+                if (PawnCapacityUtility.CalculatePartEfficiency(__instance.health.hediffSet, corePart) > 0)
+                {
+                    __state = false;
+                    return false;
+                }
+            }
+
             if (explodedPawnsThisTick.Contains(__instance))
             {
                 __state = false;
-                return;
+                return true;
             }
 
             bool shouldExplode = __instance.health.hediffSet.HasHediff(DefsOf.Bri_ExcessiveBleeding);
@@ -41,10 +51,12 @@ namespace Briarkin
             {
                 __state = false;
             }
+            return true;
         }
 
         public static void Postfix(Pawn __instance, bool __state)
         {
+            if (__instance.Dead is false) return;
             if (__state)
             {
                 __instance.MakeDessicatedCorpse();

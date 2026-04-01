@@ -209,6 +209,9 @@
         </extraMeleeDamages>
       </li>
     </tools>
+    <comps>
+      <li Class="Briarkin.CompProperties_RainHealWaterBubble"/>
+    </comps>
   </ThingDef>
 
 </Defs>

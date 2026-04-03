@@ -338,4 +338,33 @@
       <smashedThingDef>SmashedStump</smashedThingDef>
     </plant>
   </ThingDef>
+
+  <ThingDef ParentName="BriarkinPlantBase">
+    <defName>Bri_Plant_PioneerClover</defName>
+    <label>pioneer clover</label>
+    <description>This genetically engineered plant can only be sown by xenohumans with the "Green thumb" gene.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Beauty>2</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>Briarkin/Plant/PioneerClover</texPath>
+    </graphicData>
+    <plant>
+      <growDays>12</growDays>
+      <fertilityMin>0.05</fertilityMin>
+      <visualSizeRange>0.3~0.8</visualSizeRange>
+      <harvestTag Inherit="False" />
+      <harvestedThingDef IsNull="True" />
+      <sowTags Inherit="False">
+        <li>BriarkinPlant</li>
+        <li>Ground</li>
+      </sowTags>
+      <purpose>Beauty</purpose>
+    </plant>
+    <comps>
+      <li Class="Briarkin.CompProperties_PioneerClover" />
+    </comps>
+  </ThingDef>
+
 </Defs>

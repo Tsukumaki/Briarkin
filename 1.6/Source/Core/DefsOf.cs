@@ -27,6 +27,7 @@ namespace Briarkin
         public static AbilityDef Bri_Entwine;
         public static AbilityDef Bri_Shatterspleen;
         public static ThingDef Bri_WeaversTable;
+        public static ThingDef Bri_FernCurl;
         public static ThingDef Bri_BriarBulb;
         public static ThingDef Bri_SeedOfYouth;
         public static ThingDef Bri_RainCaller;
@@ -34,7 +35,6 @@ namespace Briarkin
         public static ThingDef Bri_Amrita;
         public static ThingDef PoluxSeed;
         public static ThingDef Apparel_HatHood;
-
         [MayRequireOdyssey]
         public static ThingDef ArcheanSeed;
         public static PawnKindDef Bri_Twinid;
@@ -57,19 +57,18 @@ namespace Briarkin
         [MayRequireIdeology] public static ThingDef Bri_GauranlenPod;
         [MayRequireIdeology] public static GauranlenTreeModeDef Clawer;
         public static HediffDef Bri_ParasiticEvolution;
-
         public static DamageDef Bri_WaterExplosion;
         [DefAlias("Bri_Entwined") ] public static HediffDef Bri_EntwineHediff;
-
         public static HediffDef Bri_Hearthbloom;
         public static HediffDef Bri_ArchiteExhaustion;
         public static MentalStateDef Bri_DistractedWander;
         public static ThingDef Bri_GauranlenBlossom;
-
         public static ThoughtDef Pretty;
         public static ThoughtDef Bri_SoakingWetWeather;
         public static ThingDef Bri_WaterBed;
         public static ThingDef Bri_Plant_CoilingVine;
+        public static ThingDef Bri_Plant_PioneerClover;
+        public static TerrainDef Bri_BuddingSoil;
         public static GeneDef Bri_UnnaturalBeauty;
         public static GeneDef Bri_BriarHair;
     }

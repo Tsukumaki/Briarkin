@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <TerrainDef ParentName="NaturalTerrainBase">
+    <defName>Bri_BuddingSoil</defName>
+    <label>budding soil</label>
+    <description>A lush, genetically hyper-active soil created by pioneer clovers. It is incredibly fertile and clean.</description>
+    <texturePath>Terrain/Surfaces/SoilRich</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>345</renderPrecedence>
+    <pathCost>2</pathCost>
+    <statBases>
+      <Beauty>8</Beauty>
+      <BeautyOutdoors>8</BeautyOutdoors>
+      <Cleanliness>1</Cleanliness>
+    </statBases>
+    <affordances>
+      <li>Light</li>
+      <li>Medium</li>
+      <li>Heavy</li>
+      <li>GrowSoil</li>
+      <li>Diggable</li>
+    </affordances>
+    <fertility>1.4</fertility>
+    <takeFootprints>True</takeFootprints>
+    <tags>
+      <li>Soil</li>
+      <li>Floor</li>
+    </tags>
+  </TerrainDef>
+</Defs>

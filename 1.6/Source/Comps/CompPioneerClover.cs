@@ -24,7 +24,7 @@ namespace Briarkin
         {
             base.CompTickLong();
             var plant = (Plant)parent;
-
+            if (plant.Growth >= 0.999f) plant.Growth = 1f;
             if (plant.Growth < 1f) return;
 
             if (!terrainConverted)

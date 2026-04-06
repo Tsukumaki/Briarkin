@@ -352,7 +352,8 @@
     </graphicData>
     <plant>
       <growDays>12</growDays>
-      <fertilityMin>0.05</fertilityMin>
+      <fertilityMin>0</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
       <visualSizeRange>0.3~0.8</visualSizeRange>
       <harvestTag Inherit="False" />
       <harvestedThingDef IsNull="True" />

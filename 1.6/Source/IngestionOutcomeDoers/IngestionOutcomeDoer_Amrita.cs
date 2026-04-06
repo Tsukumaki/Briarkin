@@ -16,7 +16,11 @@ namespace Briarkin
             var existing = pawn.health.hediffSet.GetFirstHediffOfDef(DefsOf.Bri_Hearthbloom);
             if (existing != null)
             {
-                existing.Severity = 1f;
+                var disappearComp = existing.TryGetComp<HediffComp_Disappears>();
+                if (disappearComp != null)
+                {
+                    disappearComp.ResetElapsedTicks();
+                }
             }
             else
             {

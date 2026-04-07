@@ -25,6 +25,7 @@
     <tags>
       <li>Soil</li>
       <li>Floor</li>
+      <li>FineFloor</li>
     </tags>
   </TerrainDef>
 </Defs>

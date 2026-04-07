@@ -70,15 +70,10 @@ namespace Briarkin
 
         private static void CreateMutualLoveRelationship(Pawn pawn1, Pawn pawn2)
         {
-            if (pawn1.relations.DirectRelationExists(PawnRelationDefOf.Lover, pawn2) is false)
+            if (LovePartnerRelationUtility.LovePartnerRelationExists(pawn1, pawn2) is false)
             {
                 pawn1.relations.AddDirectRelation(PawnRelationDefOf.Lover, pawn2);
                 Log($"Created Lover relation from {pawn1.LabelShort} to {pawn2.LabelShort}");
-            }
-            if (pawn2.relations.DirectRelationExists(PawnRelationDefOf.Lover, pawn1) is false)
-            {
-                pawn2.relations.AddDirectRelation(PawnRelationDefOf.Lover, pawn1);
-                Log($"Created Lover relation from {pawn2.LabelShort} to {pawn1.LabelShort}");
             }
         }
 

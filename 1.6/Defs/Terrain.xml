@@ -3,11 +3,11 @@
   <TerrainDef ParentName="NaturalTerrainBase">
     <defName>Bri_BuddingSoil</defName>
     <label>budding soil</label>
-    <description>A lush, genetically hyper-active soil created by pioneer clovers. It is incredibly fertile and clean.</description>
-    <texturePath>Terrain/Surfaces/SoilRich</texturePath>
+    <description>A lush, extremely rich soil. Red flowers grow in organized rows that look deeply unnatural. Despite being so crowded, plants can still be sowed in the soil and grow well. As well, such flowers are considered so beautiful that colonists will consider them fine flooring. A single planted clover can result in entire fields of these flowers. </description>
+    <texturePath>Briarkin/Terrain/BuddingSoil</texturePath>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>345</renderPrecedence>
-    <pathCost>2</pathCost>
+    <pathCost>1</pathCost>
     <statBases>
       <Beauty>8</Beauty>
       <BeautyOutdoors>8</BeautyOutdoors>

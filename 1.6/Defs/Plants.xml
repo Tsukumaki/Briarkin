@@ -342,19 +342,21 @@
   <ThingDef ParentName="BriarkinPlantBase">
     <defName>Bri_Plant_PioneerClover</defName>
     <label>pioneer clover</label>
-    <description>This genetically engineered plant can only be sown by xenohumans with the "Green thumb" gene.</description>
+    <description>A extremely hardy plant that functions like an entire pioneer ecosystem. These odd clovers use archites to take root and terraform practically any terrain into budding soil. Pioneer clovers are resilient enough to multiply endlessly, if not culled, they will continously replicate. This genetically engineered plant can only be sown by xenohumans with the "Green thumb" gene.</description>
     <statBases>
       <MaxHitPoints>60</MaxHitPoints>
-      <Beauty>2</Beauty>
+      <Beauty>14</Beauty>
     </statBases>
     <graphicData>
       <texPath>Briarkin/Plant/PioneerClover</texPath>
     </graphicData>
     <plant>
-      <growDays>12</growDays>
+      <growDays>8</growDays>
+	   <minGrowthTemperature>-40</minGrowthTemperature>
+		<maxGrowthTemperature>60</maxGrowthTemperature>
       <fertilityMin>0</fertilityMin>
       <fertilitySensitivity>0</fertilitySensitivity>
-      <visualSizeRange>0.3~0.8</visualSizeRange>
+      <visualSizeRange>0.8~1.4</visualSizeRange>
       <harvestTag Inherit="False" />
       <harvestedThingDef IsNull="True" />
       <sowTags Inherit="False">

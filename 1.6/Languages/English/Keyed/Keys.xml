@@ -11,6 +11,7 @@
   <Bri_AssignSelectedToGroup>Assign selected thralls to Group {0}</Bri_AssignSelectedToGroup>
   <Bri_RainCallerTriggered>Rain Caller destroyed, rain begins.</Bri_RainCallerTriggered>
   <Bri_RainCallerTriggeredTorrential>A Rain Caller bursts open, dark clouds begin to gather...</Bri_RainCallerTriggeredTorrential>
+  <Bri_RainCallerEndedDrought>Rain Caller has ended the drought.</Bri_RainCallerEndedDrought>
   <Bri_TouchSacredTree>Touch Sacred Tree</Bri_TouchSacredTree>
   <Bri_BriarBirth>{0} has emerged from the bulb.</Bri_BriarBirth>
   <Bri_WaterBulbTwinid>A Water Bulb has become a Twinid.</Bri_WaterBulbTwinid>

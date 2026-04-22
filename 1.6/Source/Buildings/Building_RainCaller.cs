@@ -13,6 +13,12 @@ namespace Briarkin
                 {
                     Map.weatherManager.TransitionTo(DefsOf.TorrentialRain);
                     Messages.Message("Bri_RainCallerTriggeredTorrential".Translate(), new TargetInfo(Position, Map), MessageTypeDefOf.PositiveEvent);
+                    
+                    if (Map.gameConditionManager.ConditionIsActive(GameConditionDefOf.Drought))
+                    {
+                        Map.gameConditionManager.ActiveConditions.RemoveAll(c => c.def == GameConditionDefOf.Drought);
+                        Messages.Message("Bri_RainCallerEndedDrought".Translate(), new TargetInfo(Position, Map), MessageTypeDefOf.PositiveEvent);
+                    }
                 }
                 else
                 {

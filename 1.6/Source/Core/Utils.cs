@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using RimWorld;
 using Verse;
+using UnityEngine;
 
 namespace Briarkin
 {
@@ -300,6 +301,33 @@ namespace Briarkin
             if (ModsConfig.RoyaltyActive && pawn.HasPsylink)
             {
                 pawn.psychicEntropy?.OffsetPsyfocusDirectly(0.1f);
+            }
+        }
+
+        public static void TryIncreasePheromoneAddictionFromPsycast(Pawn caster, Pawn target, AbilityDef abilityDef)
+        {
+            if (!ModsConfig.RoyaltyActive) return;
+            if (caster == null || target == null || caster == target) return;
+            if (!target.IsPheromoneAddictedTo(caster, out var addiction)) return;
+
+            float severityIncrease = 0f;
+
+            if (abilityDef == DefsOf.WordOfJoy || abilityDef == DefsOf.WordOfTrust || abilityDef == DefsOf.WordOfInspiration)
+            {
+                severityIncrease = 0.05f;
+            }
+            else if (abilityDef == DefsOf.WordOfLove)
+            {
+                severityIncrease = 0.1f;
+            }
+            else if (abilityDef == DefsOf.Beckon)
+            {
+                severityIncrease = 0.05f;
+            }
+
+            if (severityIncrease > 0f)
+            {
+                addiction.Severity = Mathf.Min(1f, addiction.Severity + severityIncrease);
             }
         }
     }

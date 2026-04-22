@@ -8,6 +8,7 @@
     <statBases>
       <MoveSpeed>2.0</MoveSpeed>
       <MarketValue>5000</MarketValue>
+      <RoyalFavorValue>10</RoyalFavorValue>
       <ComfyTemperatureMin>-40</ComfyTemperatureMin>
       <ComfyTemperatureMax>50</ComfyTemperatureMax>
       <PsychicSensitivity>2.0</PsychicSensitivity>

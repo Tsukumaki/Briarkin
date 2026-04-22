@@ -10,6 +10,16 @@ namespace Briarkin
         {
             DefOfHelper.EnsureInitializedInCtor(typeof(DefsOf));
         }
+        [MayRequireRoyalty]
+        public static AbilityDef WordOfJoy;
+        [MayRequireRoyalty]
+        public static AbilityDef WordOfLove;
+        [MayRequireRoyalty]
+        public static AbilityDef WordOfTrust;
+        [MayRequireRoyalty]
+        public static AbilityDef WordOfInspiration;
+        [MayRequireRoyalty]
+        public static AbilityDef Beckon;
         public static GeneDef Bri_Photogenic;
         public static GeneDef Bri_Entwined;
         public static GeneDef Bri_ParasiticBond;
